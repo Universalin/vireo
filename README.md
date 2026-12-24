@@ -51,6 +51,10 @@ dostane jako `$1` a vypisuje řádky `nadpis<TAB>popis<TAB>hodnota`.
 Vše zůstává v počítači. Historie schránky (100 položek) je v nešifrovaném souboru
 `clipboard.json`. Hesla označená správcem hesel jako tajná se neukládají.
 
+## Ikona
+
+Vyrenderovaná v Blenderu: `blender -b -P Art/ikona.py -- "$PWD/Art"`.
+
 ## Licence
 
 MIT, viz `LICENSE`. Vlastní kód, název a vzhled.
