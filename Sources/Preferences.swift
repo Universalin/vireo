@@ -14,53 +14,53 @@ struct SubPage: Identifiable {
 
 private let subPages: [String: [SubPage]] = [
     "features": [
-        SubPage(id: "results", title: "Výchozí výsledky", short: "Druhy a počty", detail: "Co Vireo nabízí a kolik toho ukáže.", app: "Launchpad"),
-        SubPage(id: "files", title: "Soubory a oblíbené", short: "Oblíbené, skryté", detail: "Co se ukazuje přednostně a co vůbec.", app: "Finder"),
-        SubPage(id: "web", title: "Hledání na webu", short: "Vlastní adresy", detail: "Vlastní hledání přes klíčové slovo.", app: "Safari"),
-        SubPage(id: "clipboard", title: "Historie schránky", short: "Historie kopírování", detail: "Co jsi kopíroval dřív, najdeš přes „c “.", app: "Notes"),
-        SubPage(id: "snippets", title: "Snippety", short: "Uložené texty", detail: "Texty, které píšeš pořád dokola.", app: "Stickies"),
-        SubPage(id: "calculator", title: "Kalkulačka", short: "Výpočty a převody", detail: "Počítá rovnou v poli hledání.", app: "Calculator"),
-        SubPage(id: "dictionary", title: "Slovník", short: "Pravopis, významy", detail: "Napiš „def“ a slovo.", app: "Dictionary"),
-        SubPage(id: "system", title: "Systém", short: "Příkazy a nastavení", detail: "Uspání, spořič, Koš a stránky Nastavení systému.", app: "System Settings"),
-        SubPage(id: "shortcuts", title: "Zkratky", short: "Vlastní akce a klávesy", detail: "Otevři víc věcí jedním slovem nebo klávesou.", app: "Shortcuts"),
+        SubPage(id: "results", title: "Default results", short: "Types and counts", detail: "What Vireo offers and how much of it.", app: "Launchpad"),
+        SubPage(id: "files", title: "Files and favorites", short: "Favorites, hidden", detail: "What comes first and what never shows.", app: "Finder"),
+        SubPage(id: "web", title: "Web search", short: "Custom addresses", detail: "Your own search by keyword.", app: "Safari"),
+        SubPage(id: "clipboard", title: "Clipboard history", short: "Copy history", detail: "Find what you copied earlier with “c ”.", app: "Notes"),
+        SubPage(id: "snippets", title: "Snippets", short: "Saved texts", detail: "Texts you type over and over.", app: "Stickies"),
+        SubPage(id: "calculator", title: "Calculator", short: "Math and units", detail: "Calculates right in the search field.", app: "Calculator"),
+        SubPage(id: "dictionary", title: "Dictionary", short: "Spelling, meanings", detail: "Type “def” and a word.", app: "Dictionary"),
+        SubPage(id: "system", title: "System", short: "Commands and settings", detail: "Sleep, screen saver, Trash and System Settings pages.", app: "System Settings"),
+        SubPage(id: "shortcuts", title: "Shortcuts", short: "Custom actions and keys", detail: "Open several things with one word or key.", app: "Shortcuts"),
     ],
     "access": [
-        SubPage(id: "permissions", title: "Oprávnění macOS", short: "Co povolil systém", detail: "Skutečný stav. Měnit ho můžeš jen ty v Nastavení systému.", app: "System Settings"),
-        SubPage(id: "folders", title: "Složky", short: "Kde smí hledat", detail: "Soubory mimo povolené složky Vireo neukáže.", app: "Finder"),
-        SubPage(id: "kinds", title: "Typy souborů", short: "Co smí ukázat", detail: "Vypnuté druhy se ve výsledcích neobjeví.", app: "Preview"),
-        SubPage(id: "apps", title: "Appky", short: "Které nabízet", detail: "Složky s appkami a zakázané appky.", app: "Launchpad"),
-        SubPage(id: "privacy", title: "Schránka a vkládání", short: "Kopírování, psaní", detail: "Co smí Vireo číst ze schránky a kam psát.", app: "Passwords"),
-        SubPage(id: "actions", title: "Akce a web", short: "Co smí spouštět", detail: "Skripty, ukončování appek, prohlížeč a další.", app: "Terminal"),
+        SubPage(id: "permissions", title: "macOS permissions", short: "What the system allowed", detail: "The real state. Only you can change it in System Settings.", app: "System Settings"),
+        SubPage(id: "folders", title: "Folders", short: "Where it may search", detail: "Vireo does not show files outside allowed folders.", app: "Finder"),
+        SubPage(id: "kinds", title: "File types", short: "What it may show", detail: "Turned-off types do not appear in results.", app: "Preview"),
+        SubPage(id: "apps", title: "Apps", short: "Which to offer", detail: "App folders and blocked apps.", app: "Launchpad"),
+        SubPage(id: "privacy", title: "Clipboard and pasting", short: "Copying, typing", detail: "What Vireo may read from the clipboard and where it may type.", app: "Passwords"),
+        SubPage(id: "actions", title: "Actions and web", short: "What it may run", detail: "Scripts, quitting apps, the browser and more.", app: "Terminal"),
     ],
     "advanced": [
-        SubPage(id: "window", title: "Okno", short: "Umístění, zavírání", detail: "Kde se spouštěč objeví a kdy zmizí.", app: "Mission Control"),
-        SubPage(id: "field", title: "Pole hledání", short: "Velikost, text, logo", detail: "Horní část spouštěče.", app: "TextEdit"),
-        SubPage(id: "list", title: "Seznam výsledků", short: "Řádky a popisky", detail: "Jak vypadá a chová se seznam pod polem.", app: "Reminders"),
-        SubPage(id: "ranking", title: "Řazení a hledání", short: "Pořadí, limity", detail: "Jak Vireo vybírá, co dát nahoru.", app: "Activity Monitor"),
-        SubPage(id: "data", title: "Data a obnovení", short: "Mazání, výchozí", detail: "Všechno zůstává jen v tomto Macu.", app: "Disk Utility"),
+        SubPage(id: "window", title: "Window", short: "Position, closing", detail: "Where the launcher appears and when it goes away.", app: "Mission Control"),
+        SubPage(id: "field", title: "Search field", short: "Size, text, logo", detail: "The top part of the launcher.", app: "TextEdit"),
+        SubPage(id: "list", title: "Result list", short: "Rows and labels", detail: "How the list under the field looks and behaves.", app: "Reminders"),
+        SubPage(id: "ranking", title: "Ranking and search", short: "Order, limits", detail: "How Vireo decides what goes on top.", app: "Activity Monitor"),
+        SubPage(id: "data", title: "Data and reset", short: "Clearing, defaults", detail: "Everything stays on this Mac only.", app: "Disk Utility"),
     ],
 ]
 
 /// Words the search field in the top bar can jump to: (what, extra words, page).
 private let preferenceIndex: [(String, String, String)] = [
-    ("Zkratka pro otevření", "klávesa hotkey mezerník", "general"), ("Spouštět po přihlášení", "start login", "general"),
-    ("Ikona v horní liště", "menu", "general"), ("Vyhledávač", "google duckduckgo seznam web", "general"),
-    ("Oprávnění macOS", "zpřístupnění disk oznámení automatizace", "access:permissions"),
-    ("Povolené složky", "plocha dokumenty stažené zakázat soubory", "access:folders"),
-    ("Typy souborů", "obrázky video hudba archivy skryté", "access:kinds"),
-    ("Povolené appky", "zakázat aplikace složky", "access:apps"),
-    ("Vkládání do appky", "paste schránka hesla ignorovat", "access:privacy"),
-    ("Skripty a akce", "terminál finder ukončit web časovač", "access:actions"),
-    ("Výsledky a jejich počet", "aplikace soubory", "features:results"), ("Oblíbené a skryté", "soubory", "features:files"),
-    ("Vlastní hledání na webu", "adresy", "features:web"), ("Historie schránky", "kopírování clipboard", "features:clipboard"),
-    ("Snippety", "texty", "features:snippets"), ("Kalkulačka", "počítání převody jednotek", "features:calculator"),
-    ("Slovník", "def", "features:dictionary"), ("Systémové příkazy", "uspat koš nastavení", "features:system"),
-    ("Vlastní zkratky", "akce prace", "features:shortcuts"), ("Módy a galerie", "pluginy rozšíření", "mods"),
-    ("Styl a barvy", "vzhled téma", "appearance"), ("Průhlednost, stín a rozostření", "pozadí rámeček", "appearance"),
-    ("Umístění okna", "monitor displej esc", "advanced:window"), ("Pole hledání", "písmo logo výška text", "advanced:field"),
-    ("Seznam výsledků", "řádky podtitulky čísla ikony", "advanced:list"), ("Řazení", "pořadí limity fuzzy", "advanced:ranking"),
-    ("Obnovit výchozí nastavení", "reset smazat data", "advanced:data"),
-    ("Klávesy", "nápověda", "help"), ("Využití", "statistika graf", "usage"), ("Záloha", "obnovit verze", "about"),
+    ("Shortcut to open", "key hotkey space", "general"), ("Start at login", "start login", "general"),
+    ("Menu bar icon", "menu", "general"), ("Search engine", "google duckduckgo list web", "general"),
+    ("macOS permissions", "accessibility disk notifications automation", "access:permissions"),
+    ("Allowed folders", "desktop documents downloads block files", "access:folders"),
+    ("File types", "pictures video music archives hidden", "access:kinds"),
+    ("Allowed apps", "block applications folders", "access:apps"),
+    ("Pasting into apps", "paste clipboard passwords ignore", "access:privacy"),
+    ("Scripts and actions", "terminal finder quit web timer", "access:actions"),
+    ("Results and how many", "applications files", "features:results"), ("Favorites and hidden", "files", "features:files"),
+    ("Custom web search", "addresses", "features:web"), ("Clipboard history", "copy clipboard", "features:clipboard"),
+    ("Snippets", "texts", "features:snippets"), ("Calculator", "math unit conversion", "features:calculator"),
+    ("Dictionary", "def", "features:dictionary"), ("System commands", "sleep trash settings", "features:system"),
+    ("Custom shortcuts", "actions work", "features:shortcuts"), ("Mods and gallery", "plugins extensions", "mods"),
+    ("Style and colors", "appearance theme", "appearance"), ("Transparency, shadow and blur", "background border", "appearance"),
+    ("Window position", "monitor display esc", "advanced:window"), ("Search field", "font logo height text", "advanced:field"),
+    ("Result list", "rows subtitles numbers icons", "advanced:list"), ("Ranking", "order limits fuzzy", "advanced:ranking"),
+    ("Restore default settings", "reset delete data", "advanced:data"),
+    ("Keys", "help", "help"), ("Usage", "statistics chart", "usage"), ("Backup", "restore version", "about"),
 ]
 
 /// The settings window.
@@ -87,15 +87,15 @@ struct PreferencesView: View {
     var body: some View {
         RailStyle.current = RailPalette.named(prefs.s.tint)
         return RailShell("Vireo \(appVersion)", sections: [
-            RailSection("general", "Obecné", symbol: "magnifyingglass"),
-            RailSection("features", "Funkce", symbol: "switch.2"),
-            RailSection("access", "Přístup", symbol: "lock.shield.fill"),
-            RailSection("mods", "Módy", symbol: "puzzlepiece.extension.fill"),
-            RailSection("appearance", "Vzhled", symbol: "paintpalette.fill"),
-            RailSection("advanced", "Pokročilé", symbol: "slider.horizontal.3"),
-            RailSection("usage", "Využití", symbol: "chart.xyaxis.line", bottom: true),
-            RailSection("help", "Nápověda", symbol: "questionmark.circle.fill", bottom: true),
-            RailSection("about", "O appce", symbol: "info.circle.fill", bottom: true),
+            RailSection("general", "General", symbol: "magnifyingglass"),
+            RailSection("features", "Features", symbol: "switch.2"),
+            RailSection("access", "Access", symbol: "lock.shield.fill"),
+            RailSection("mods", "Mods", symbol: "puzzlepiece.extension.fill"),
+            RailSection("appearance", "Appearance", symbol: "paintpalette.fill"),
+            RailSection("advanced", "Advanced", symbol: "slider.horizontal.3"),
+            RailSection("usage", "Usage", symbol: "chart.xyaxis.line", bottom: true),
+            RailSection("help", "Help", symbol: "questionmark.circle.fill", bottom: true),
+            RailSection("about", "About", symbol: "info.circle.fill", bottom: true),
         ], selection: $section, query: $query) {
             content.overlay(alignment: .topTrailing) { searchResults }
         }
@@ -109,7 +109,7 @@ struct PreferencesView: View {
         if !text.isEmpty {
             let found = Array(preferenceIndex.filter { normalized($0.0 + " " + $0.1).contains(text) }.prefix(10))
             VStack(alignment: .leading, spacing: 0) {
-                if found.isEmpty { Text("Nic nenalezeno").foregroundStyle(.secondary).padding(8) }
+                if found.isEmpty { Text("Nothing found").foregroundStyle(.secondary).padding(8) }
                 ForEach(found, id: \.0) { item in
                     Button {
                         let parts = item.2.split(separator: ":").map(String.init)
@@ -136,7 +136,7 @@ struct PreferencesView: View {
         case "mods": page { ModsPage(mods: $mods) }
         case "appearance": AppearancePane()
         case "usage": UsagePane()
-        case "help": FeaturePage("Nápověda", detail: "Klávesy a slova, která můžeš psát.", app: "Tips") { HelpPane() }
+        case "help": FeaturePage("Help", detail: "Keys and words you can type.", app: "Tips") { HelpPane() }
         case "about": page { AboutPage() }
         default: GeneralPage(hotKey: hotKey)
         }
@@ -202,17 +202,17 @@ private struct GeneralPage: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 4) {
-                FormGroup("Spuštění") {
-                    Check("Po zapnutí Macu", "Spouštět po přihlášení", Binding(get: { loginItem }, set: setLoginItem),
+                FormGroup("Startup") {
+                    Check("When the Mac starts", "Start at login", Binding(get: { loginItem }, set: setLoginItem),
                           note: loginError.isEmpty ? nil : loginError)
-                    Check("Horní lišta", "Zobrazit ikonu Virea", $prefs.s.menuBarIcon)
-                    FormRow("Běžící Vireo") { Button("Ukončit") { NSApp.terminate(nil) } }
+                    Check("Menu bar", "Show the Vireo icon", $prefs.s.menuBarIcon)
+                    FormRow("Running Vireo") { Button("Quit") { NSApp.terminate(nil) } }
                 }
-                FormGroup("Otevírání") {
-                    FormRow("Zkratka Virea", note: hotKey.failed ? "Tuhle zkratku nejde použít, zvol jinou."
-                            : "Klikni a stiskni novou zkratku.") {
+                FormGroup("Opening") {
+                    FormRow("Vireo shortcut", note: hotKey.failed ? "This shortcut cannot be used, pick another."
+                            : "Click and press a new shortcut.") {
                         Button { hotKey.record("main") } label: {
-                            Text(hotKey.recording == "main" ? "Stiskni zkratku…" : prefs.s.keyLabel)
+                            Text(hotKey.recording == "main" ? "Press a shortcut…" : prefs.s.keyLabel)
                                 .font(.system(size: 17)).padding(.horizontal, 10)
                                 .frame(width: 220, height: 34)
                                 .background(.black.opacity(0.25), in: RoundedRectangle(cornerRadius: 6))
@@ -220,11 +220,11 @@ private struct GeneralPage: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    Choice("Otevřít na", $prefs.s.onMainScreen, [(false, "Obrazovce s myší"), (true, "Hlavní obrazovce")])
+                    Choice("Open on", $prefs.s.onMainScreen, [(false, "Screen with the mouse"), (true, "Main screen")])
                 }
                 FormGroup("Web") {
-                    Choice("Vyhledávač", $prefs.s.engine, engines.map { ($0.id, $0.name) })
-                    Check("Když hledám", "Nabídnout hledání na webu", $prefs.s.webFallback)
+                    Choice("Search engine", $prefs.s.engine, engines.map { ($0.id, $0.name) })
+                    Check("When I search", "Offer a web search", $prefs.s.webFallback)
                 }
             }
             .padding(.top, 26)
@@ -243,7 +243,7 @@ private struct GeneralPage: View {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             loginError = ""
         } catch {
-            loginError = "Nepodařilo se změnit. Zkontroluj Položky po přihlášení."
+            loginError = "Could not change it. Check Login Items."
         }
         loginItem = SMAppService.mainApp.status == .enabled
     }

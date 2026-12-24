@@ -2,7 +2,7 @@ import SwiftUI
 import ServiceManagement
 import ApplicationServices
 
-/// "Přístup": what macOS granted and what Vireo allows itself to do.
+/// "Access": what macOS granted and what Vireo allows itself to do.
 struct AccessPage: View {
     let id: String
     @ObservedObject var prefs = Prefs.shared
@@ -27,25 +27,25 @@ struct AccessPage: View {
 
     private var permissions: some View {
         Group {
-            FormGroup("Povolení od systému") {
-                status("Zpřístupnění", trusted, "Jen pro vkládání textu rovnou do appky.", "Privacy_Accessibility")
-                status("Úplný přístup k disku", fullDisk, "Vireo ho nepotřebuje. Klidně ho nech vypnutý.", "Privacy_AllFiles")
-                pane("Soubory a složky", "Plocha, Dokumenty, Stažené a další.", "Privacy_FilesAndFolders")
-                pane("Automatizace", "Ovládání jiných appek skripty z módů.", "Privacy_Automation")
-                FormRow("Oznámení", note: "Časovač je posílá přes Editor skriptů.") {
-                    Button("Otevřít…") { open("x-apple.systempreferences:com.apple.Notifications-Settings.extension") }
+            FormGroup("System permissions") {
+                status("Accessibility", trusted, "Only for pasting text straight into an app.", "Privacy_Accessibility")
+                status("Full Disk Access", fullDisk, "Vireo does not need it. Feel free to leave it off.", "Privacy_AllFiles")
+                pane("Files and Folders", "Desktop, Documents, Downloads and more.", "Privacy_FilesAndFolders")
+                pane("Automation", "Controlling other apps from mod scripts.", "Privacy_Automation")
+                FormRow("Notifications", note: "Timers send them through Script Editor.") {
+                    Button("Open…") { open("x-apple.systempreferences:com.apple.Notifications-Settings.extension") }
                 }
-                FormRow("Po přihlášení") {
-                    badge(SMAppService.mainApp.status == .enabled, "Spouští se", "Nespouští se")
-                    Button("Otevřít…") { open("x-apple.systempreferences:com.apple.LoginItems-Settings.extension") }
+                FormRow("At login") {
+                    badge(SMAppService.mainApp.status == .enabled, "Starts", "Does not start")
+                    Button("Open…") { open("x-apple.systempreferences:com.apple.LoginItems-Settings.extension") }
                 }
             }
-            FormGroup("Rychlá volba") {
-                FormRow("Úsporný režim", note: "Vypne soubory, schránku, skripty, web a vkládání.") {
-                    Button("Povolit jen appky") { lockDown() }
+            FormGroup("Quick choice") {
+                FormRow("Restricted mode", note: "Turns off files, clipboard, scripts, web and pasting.") {
+                    Button("Allow apps only") { lockDown() }
                 }
-                FormRow("Běžný režim", note: "Vrátí všechny přepínače v Přístupu na výchozí.") {
-                    Button("Obnovit výchozí") { unlock() }
+                FormRow("Normal mode", note: "Resets all Access switches to default.") {
+                    Button("Restore defaults") { unlock() }
                 }
             }
         }
@@ -66,15 +66,15 @@ struct AccessPage: View {
 
     private func status(_ name: String, _ on: Bool, _ note: String, _ anchor: String) -> some View {
         FormRow(name, note: note) {
-            badge(on, "Povoleno", "Nepovoleno")
-            Button("Otevřít…") { open("x-apple.systempreferences:com.apple.preference.security?" + anchor) }
+            badge(on, "Allowed", "Not allowed")
+            Button("Open…") { open("x-apple.systempreferences:com.apple.preference.security?" + anchor) }
         }
     }
 
     private func pane(_ name: String, _ note: String, _ anchor: String) -> some View {
         FormRow(name, note: note) {
-            Text("Spravuje macOS").foregroundStyle(.secondary).frame(width: 130, alignment: .leading)
-            Button("Otevřít…") { open("x-apple.systempreferences:com.apple.preference.security?" + anchor) }
+            Text("Managed by macOS").foregroundStyle(.secondary).frame(width: 130, alignment: .leading)
+            Button("Open…") { open("x-apple.systempreferences:com.apple.preference.security?" + anchor) }
         }
     }
 
@@ -101,8 +101,8 @@ struct AccessPage: View {
     private var folders: some View {
         let home = NSHomeDirectory()
         let standard: [(String, String)] = [
-            ("Plocha", home + "/Desktop"), ("Dokumenty", home + "/Documents"), ("Stažené", home + "/Downloads"),
-            ("Obrázky", home + "/Pictures"), ("Filmy", home + "/Movies"), ("Hudba", home + "/Music"),
+            ("Desktop", home + "/Desktop"), ("Documents", home + "/Documents"), ("Downloads", home + "/Downloads"),
+            ("Pictures", home + "/Pictures"), ("Movies", home + "/Movies"), ("Music", home + "/Music"),
             ("iCloud Drive", home + "/Library/Mobile Documents/com~apple~CloudDocs"),
         ]
         let ownRoots = Binding<[String]>(
@@ -111,43 +111,43 @@ struct AccessPage: View {
                 prefs.s.fileRoots = prefs.s.fileRoots.filter { root in standard.contains { $0.1 == root } } + own
             })
         return Group {
-            FormGroup("Rozsah") {
-                Choice("Vireo smí hledat", $prefs.s.wholeHome,
-                       [(true, "V celé domovské složce"), (false, "Jen ve vybraných")])
-                Check("Soubory", "Hledat soubory", $prefs.s.files)
-                Check("Složky", "Hledat složky", $prefs.s.folders)
+            FormGroup("Scope") {
+                Choice("Vireo may search", $prefs.s.wholeHome,
+                       [(true, "The whole home folder"), (false, "Selected folders only")])
+                Check("Files", "Search files", $prefs.s.files)
+                Check("Folders", "Search folders", $prefs.s.folders)
             }
-            FormGroup("Vybrané složky") {
+            FormGroup("Selected folders") {
                 ForEach(standard, id: \.1) { item in
-                    Check(item.0, "Povolit", $prefs.s.fileRoots.contains(item.1))
+                    Check(item.0, "Allow", $prefs.s.fileRoots.contains(item.1))
                 }
             }
             .disabled(prefs.s.wholeHome)
             .opacity(prefs.s.wholeHome ? 0.45 : 1)
             if !prefs.s.wholeHome {
-                FormGroup("Další povolené složky") { PathList(paths: ownRoots, empty: "Žádné další složky.") }
+                FormGroup("Other allowed folders") { PathList(paths: ownRoots, empty: "No other folders.") }
             }
-            FormGroup("Zakázané složky (vždy vynechat)") {
-                PathList(paths: $prefs.s.excludedFolders, empty: "Nic není zakázané.")
+            FormGroup("Blocked folders (always skipped)") {
+                PathList(paths: $prefs.s.excludedFolders, empty: "Nothing is blocked.")
             }
-            FormGroup("Skrytá místa") {
-                Check("Skryté soubory", "Zahrnout (začínají tečkou)", $prefs.s.hiddenFiles)
-                Check("Knihovna", "Zahrnout složku Library", $prefs.s.libraryFiles)
+            FormGroup("Hidden places") {
+                Check("Hidden files", "Include (names starting with a dot)", $prefs.s.hiddenFiles)
+                Check("Library", "Include the Library folder", $prefs.s.libraryFiles)
             }
         }
     }
 
     private var kinds: some View {
         Group {
-            FormGroup("Povolené druhy") {
+            FormGroup("Allowed types") {
                 ForEach(fileKinds, id: \.id) { item in
-                    Check(item.name, "Ukazovat", $prefs.s.skippedKinds.contains(item.id, inverted: true))
+                    Check(item.name, "Show", $prefs.s.skippedKinds.contains(item.id, inverted: true))
                 }
             }
-            FormGroup("Všechny najednou") {
-                FormRow("Druhy souborů") {
-                    Button("Povolit vše") { prefs.s.skippedKinds = [] }
-                    Button("Zakázat vše") { prefs.s.skippedKinds = fileKinds.map(\.id) }
+            FormGroup("All at once") {
+                FormRow("File types") {
+                    Button("Allow all") { prefs.s.skippedKinds = [] }
+                    Button("Block all") { prefs.s.skippedKinds = fileKinds.map(\.id) }
                 }
             }
         }
@@ -156,62 +156,62 @@ struct AccessPage: View {
 
     private var apps: some View {
         let names = [
-            "/Applications": "Aplikace", "/Applications/Utilities": "Nástroje",
-            "/System/Applications": "Appky od Applu", "/System/Applications/Utilities": "Systémové nástroje",
-            NSHomeDirectory() + "/Applications": "Moje aplikace", coreServices: "Vnitřní části systému",
+            "/Applications": "Applications", "/Applications/Utilities": "Utilities",
+            "/System/Applications": "Apple apps", "/System/Applications/Utilities": "System utilities",
+            NSHomeDirectory() + "/Applications": "My applications", coreServices: "System internals",
         ]
         return Group {
-            FormGroup("Appky") {
-                Check("Výsledky", "Nabízet appky", $prefs.s.apps)
+            FormGroup("Apps") {
+                Check("Results", "Offer apps", $prefs.s.apps)
             }
-            FormGroup("Prohledávané složky") {
+            FormGroup("Searched folders") {
                 ForEach(standardAppFolders, id: \.self) { folder in
-                    Check(names[folder] ?? folder, "Prohledávat", $prefs.s.skippedAppFolders.contains(folder, inverted: true))
+                    Check(names[folder] ?? folder, "Search", $prefs.s.skippedAppFolders.contains(folder, inverted: true))
                 }
             }
-            FormGroup("Další složky s appkami") {
-                PathList(paths: $prefs.s.extraAppFolders, empty: "Žádné další složky.")
+            FormGroup("More app folders") {
+                PathList(paths: $prefs.s.extraAppFolders, empty: "No other folders.")
             }
-            FormGroup("Zakázané appky a soubory") {
-                PathList(paths: $prefs.s.hidden, empty: "Nic není zakázané.", apps: true)
+            FormGroup("Blocked apps and files") {
+                PathList(paths: $prefs.s.hidden, empty: "Nothing is blocked.", apps: true)
             }
         }
     }
 
     private var privacy: some View {
         Group {
-            FormGroup("Čtení schránky") {
-                Check("Historie", "Ukládat zkopírované texty", $prefs.s.clipboard)
-                Check("Snippety", "Smí vložit obsah schránky", $prefs.s.snippetClipboard, note: "Zástupný text {schranka}.")
-                FormRow("Hesla") {
+            FormGroup("Reading the clipboard") {
+                Check("History", "Save copied texts", $prefs.s.clipboard)
+                Check("Snippets", "May insert clipboard contents", $prefs.s.snippetClipboard, note: "The {clipboard} placeholder.")
+                FormRow("Passwords") {
                     Image(systemName: "lock.fill").foregroundStyle(.secondary)
-                    Text("Tajné položky se neukládají nikdy").foregroundStyle(.secondary)
+                    Text("Secret items are never saved").foregroundStyle(.secondary)
                 }
             }
-            FormGroup("Psaní do appek") {
-                Check("Vkládání", "Vložit rovnou do appky", $prefs.s.pasteDirectly, note: "Potřebuje Zpřístupnění.")
+            FormGroup("Typing into apps") {
+                Check("Pasting", "Paste straight into the app", $prefs.s.pasteDirectly, note: "Needs Accessibility.")
             }
-            FormGroup("Z těchto appek historii neukládat") {
-                PathList(paths: $prefs.s.ignoredApps, empty: "Ukládá se ze všech appek.", apps: true)
+            FormGroup("Do not save history from these apps") {
+                PathList(paths: $prefs.s.ignoredApps, empty: "History is saved from all apps.", apps: true)
             }
         }
     }
 
     private var actions: some View {
         Group {
-            FormGroup("Spouštění") {
-                Check("Skriptové módy", "Povolit", $prefs.s.allowScripts, note: "Skript může na Macu dělat cokoliv.")
-                Check("Ukončování appek", "Povolit „ukoncit“", $prefs.s.allowQuit)
-                Check("Systémové příkazy", "Povolit uspání, Koš a další", $prefs.s.systemCommands)
-                Check("Nastavení systému", "Otevírat jeho stránky", $prefs.s.systemSettings)
-                Check("Časovače", "Povolit upozornění", $prefs.s.allowTimers)
+            FormGroup("Running") {
+                Check("Script mods", "Allow", $prefs.s.allowScripts, note: "A script can do anything on your Mac.")
+                Check("Quitting apps", "Allow “quit”", $prefs.s.allowQuit)
+                Check("System commands", "Allow sleep, Trash and more", $prefs.s.systemCommands)
+                Check("System Settings", "Open its pages", $prefs.s.systemSettings)
+                Check("Timers", "Allow notifications", $prefs.s.allowTimers)
             }
-            FormGroup("Jiné appky") {
-                Check("Internet", "Otevírat adresy v prohlížeči", $prefs.s.allowWeb,
-                      note: "Vypne hledání na webu i webové módy.")
-                Check("Finder", "Ukázat soubor ve Finderu", $prefs.s.allowReveal)
-                Check("Terminál", "Otevřít složku v Terminálu", $prefs.s.allowTerminal)
-                Check("Slovník", "Otevírat slova", $prefs.s.dictionary)
+            FormGroup("Other apps") {
+                Check("Internet", "Open addresses in the browser", $prefs.s.allowWeb,
+                      note: "Turns off web search and web mods.")
+                Check("Finder", "Show file in Finder", $prefs.s.allowReveal)
+                Check("Terminal", "Open folder in Terminal", $prefs.s.allowTerminal)
+                Check("Dictionary", "Open words", $prefs.s.dictionary)
             }
         }
     }

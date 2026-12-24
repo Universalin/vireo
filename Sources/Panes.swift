@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Funkce": the settings of each feature.
+/// "Features": the settings of each feature.
 struct FeatureDetail: View {
     let id: String
     let model: Model
@@ -22,7 +22,7 @@ struct FeatureDetail: View {
     }
 
     private func examples(_ rows: [(String, String)]) -> some View {
-        FormGroup("Příklady") {
+        FormGroup("Examples") {
             ForEach(rows, id: \.0) { row in
                 FormRow(row.1) { Text(row.0).font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary) }
             }
@@ -31,55 +31,55 @@ struct FeatureDetail: View {
 
     private var results: some View {
         Group {
-            FormGroup("Appky a nástroje") {
-                Check("Aplikace", "Nabízet", $prefs.s.apps)
-                Check("Nastavení systému", "Nabízet", $prefs.s.systemSettings)
-                Check("Systémové příkazy", "Nabízet", $prefs.s.systemCommands)
-                Check("Kalkulačka", "Počítat v poli", $prefs.s.calculator)
-                Check("Převody jednotek", "Převádět v poli", $prefs.s.units)
-                Check("Slovník", "Hledat přes „def“", $prefs.s.dictionary)
+            FormGroup("Apps and utilities") {
+                Check("Applications", "Offer", $prefs.s.apps)
+                Check("System Settings", "Offer", $prefs.s.systemSettings)
+                Check("System commands", "Offer", $prefs.s.systemCommands)
+                Check("Calculator", "Calculate in the field", $prefs.s.calculator)
+                Check("Unit conversion", "Convert in the field", $prefs.s.units)
+                Check("Dictionary", "Look up with “def”", $prefs.s.dictionary)
             }
-            FormGroup("Soubory a web") {
-                Check("Soubory", "Nabízet", $prefs.s.files)
-                Check("Složky", "Nabízet", $prefs.s.folders)
-                Check("Oblíbené", "Ukázat v prázdném poli", $prefs.s.favoritesOnEmpty)
-                Check("Hledání na webu", "Nabídnout na konci seznamu", $prefs.s.webFallback)
+            FormGroup("Files and web") {
+                Check("Files", "Offer", $prefs.s.files)
+                Check("Folders", "Offer", $prefs.s.folders)
+                Check("Favorites", "Show in the empty field", $prefs.s.favoritesOnEmpty)
+                Check("Web search", "Offer at the end of the list", $prefs.s.webFallback)
             }
-            FormGroup("Počty") {
-                Choice("Řádků najednou", $prefs.s.maxResults, (3...12).map { ($0, "\($0)") })
-                Choice("Nejvíc appek", $prefs.s.maxApps, [3, 5, 7, 9].map { ($0, "\($0)") })
-                Choice("Nejvíc souborů", $prefs.s.maxFiles, [2, 4, 6, 8, 10].map { ($0, "\($0)") })
+            FormGroup("Counts") {
+                Choice("Rows at once", $prefs.s.maxResults, (3...12).map { ($0, "\($0)") })
+                Choice("Maximum apps", $prefs.s.maxApps, [3, 5, 7, 9].map { ($0, "\($0)") })
+                Choice("Maximum files", $prefs.s.maxFiles, [2, 4, 6, 8, 10].map { ($0, "\($0)") })
             }
         }
     }
 
     private var files: some View {
         Group {
-            FormGroup("Oblíbené") {
-                PathList(paths: $prefs.s.favorites, empty: "Přidáš je tady nebo přes Tab u výsledku.", apps: true)
+            FormGroup("Favorites") {
+                PathList(paths: $prefs.s.favorites, empty: "Add them here or with Tab on a result.", apps: true)
             }
-            FormGroup("Skryté z výsledků") {
-                PathList(paths: $prefs.s.hidden, empty: "Skryješ je tady nebo přes Tab u výsledku.", apps: true)
+            FormGroup("Hidden from results") {
+                PathList(paths: $prefs.s.hidden, empty: "Hide them here or with Tab on a result.", apps: true)
             }
         }
     }
 
     private var web: some View {
         Group {
-            FormGroup("Výchozí vyhledávač") {
-                Choice("Vyhledávač", $prefs.s.engine, engines.map { ($0.id, $0.name) })
-                Check("Když hledám", "Nabídnout hledání na webu", $prefs.s.webFallback)
-                FormRow("Vlastní hledání", note: "V adrese zastupuje dotaz {query}.") {
-                    Button("Přidat nové") { prefs.s.webSearches.insert(WebSearch(keyword: "", name: "", url: "https://"), at: 0) }
+            FormGroup("Default search engine") {
+                Choice("Search engine", $prefs.s.engine, engines.map { ($0.id, $0.name) })
+                Check("When I search", "Offer a web search", $prefs.s.webFallback)
+                FormRow("Custom searches", note: "{query} in the address stands for your query.") {
+                    Button("Add new") { prefs.s.webSearches.insert(WebSearch(keyword: "", name: "", url: "https://"), at: 0) }
                 }
             }
-            FormGroup("Zkratka · název · adresa") {
+            FormGroup("Keyword · name · address") {
                 ForEach($prefs.s.webSearches) { $item in
                     VStack(spacing: 4) {
                         HStack(spacing: 8) {
                             TextField("zkratka", text: $item.keyword).frame(width: 90)
-                            TextField("název", text: $item.name)
-                            remove("Smazat hledání") { prefs.s.webSearches.removeAll { $0.id == item.id } }
+                            TextField("name", text: $item.name)
+                            remove("Delete search") { prefs.s.webSearches.removeAll { $0.id == item.id } }
                         }
                         TextField("https://…{query}", text: $item.url).font(.system(size: 11))
                     }
@@ -99,35 +99,35 @@ struct FeatureDetail: View {
 
     private var clipboard: some View {
         Group {
-            FormGroup("Ukládání") {
-                Check("Historie", "Ukládat zkopírované texty", $prefs.s.clipboard)
-                Choice("Kolik položek držet", $prefs.s.clipboardSize, [20, 50, 100, 200, 500].map { ($0, "\($0)") })
-                Choice("Nejdelší text", $prefs.s.clipboardLength,
-                       [(2_000, "2 000 znaků"), (20_000, "20 000 znaků"), (100_000, "100 000 znaků")])
-                Check("Po ukončení Virea", "Historii smazat", $prefs.s.clearOnQuit)
-                FormRow("Smazat vše", note: "Ukládá se jen v tomto Macu, nešifrovaně.") {
-                    Button("Smazat historii") { model.engine.history.clear() }
+            FormGroup("Storage") {
+                Check("History", "Save copied texts", $prefs.s.clipboard)
+                Choice("Items to keep", $prefs.s.clipboardSize, [20, 50, 100, 200, 500].map { ($0, "\($0)") })
+                Choice("Longest text", $prefs.s.clipboardLength,
+                       [(2_000, "2,000 characters"), (20_000, "20,000 characters"), (100_000, "100,000 characters")])
+                Check("When Vireo quits", "Clear history", $prefs.s.clearOnQuit)
+                FormRow("Delete all", note: "Saved only on this Mac, unencrypted.") {
+                    Button("Delete history") { model.engine.history.clear() }
                 }
             }
-            examples([("c ", "Ukázat historii"), ("⌘S", "Uložit jako snippet")])
+            examples([("c ", "Show history"), ("⌘S", "Save as snippet")])
         }
     }
 
     private var snippets: some View {
         Group {
-            FormGroup("Snippety") {
-                FormRow("Nový text", note: "V poli napiš „s “ a Enter text zkopíruje.") {
-                    Button("Přidat") { prefs.snippets.insert(Snippet(name: "Nový snippet", text: ""), at: 0) }
+            FormGroup("Snippets") {
+                FormRow("New text", note: "Type “s ” in the field and Enter copies the text.") {
+                    Button("Add") { prefs.snippets.insert(Snippet(name: "New snippet", text: ""), at: 0) }
                 }
-                Check("Obsah schránky", "Povolit {schranka}", $prefs.s.snippetClipboard)
+                Check("Clipboard contents", "Allow {clipboard}", $prefs.s.snippetClipboard)
             }
-            FormGroup("Uložené texty") {
-                if prefs.snippets.isEmpty { Note("Zatím žádné.") }
+            FormGroup("Saved texts") {
+                if prefs.snippets.isEmpty { Note("None yet.") }
                 ForEach($prefs.snippets) { $snippet in
                     VStack(spacing: 4) {
                         HStack(spacing: 8) {
-                            TextField("název", text: $snippet.name)
-                            remove("Smazat snippet") { prefs.snippets.removeAll { $0.id == snippet.id } }
+                            TextField("name", text: $snippet.name)
+                            remove("Delete snippet") { prefs.snippets.removeAll { $0.id == snippet.id } }
                         }
                         TextField("text", text: $snippet.text, axis: .vertical).lineLimit(2...5)
                     }
@@ -136,57 +136,57 @@ struct FeatureDetail: View {
                     .padding(.bottom, 8)
                 }
             }
-            examples([("{datum}", "Dnešní datum"), ("{cas}", "Čas"), ("{schranka}", "Obsah schránky")])
+            examples([("{date}", "Today's date"), ("{time}", "Time"), ("{clipboard}", "Clipboard contents")])
         }
     }
 
     private var calculator: some View {
         Group {
-            FormGroup("Volby") {
-                Check("Výpočty", "Počítat v poli hledání", $prefs.s.calculator, note: "Enter výsledek zkopíruje.")
-                Check("Jednotky", "Převádět jednotky", $prefs.s.units)
+            FormGroup("Options") {
+                Check("Calculations", "Calculate in the search field", $prefs.s.calculator, note: "Enter copies the result.")
+                Check("Units", "Convert units", $prefs.s.units)
             }
-            examples([("(12+8)*3", "Výpočet"), ("500*21%", "Procenta"), ("12 km na mi", "Vzdálenost"), ("70 kg na lb", "Váha")])
+            examples([("(12+8)*3", "Calculation"), ("500*21%", "Percent"), ("12 km to mi", "Distance"), ("70 kg to lb", "Weight")])
         }
     }
 
     private var dictionary: some View {
         Group {
-            FormGroup("Volby") {
-                Check("Slovník", "Hledat slova", $prefs.s.dictionary, note: "Otevře se aplikace Slovník.")
+            FormGroup("Options") {
+                Check("Dictionary", "Looking up words", $prefs.s.dictionary, note: "Opens the Dictionary app.")
             }
-            examples([("def apple", "Význam"), ("def přívětivý", "Pravopis")])
+            examples([("def apple", "Meaning"), ("def friendly", "Spelling")])
         }
     }
 
     private var system: some View {
         Group {
-            FormGroup("Volby") {
-                Check("Příkazy", "Nabízet systémové příkazy", $prefs.s.systemCommands)
-                Check("Nastavení systému", "Nabízet jeho stránky", $prefs.s.systemSettings)
-                Check("Běžící appky", "Ukončovat přes „ukoncit“", $prefs.s.allowQuit)
+            FormGroup("Options") {
+                Check("Commands", "Offer system commands", $prefs.s.systemCommands)
+                Check("System Settings", "Offer its pages", $prefs.s.systemSettings)
+                Check("Running apps", "Quit them with “quit”", $prefs.s.allowQuit)
             }
-            examples([("uspat", "Uspí Mac"), ("koš", "Otevře Koš"), ("wifi", "Nastavení Wi-Fi"), ("ukoncit safari", "Ukončí appku")])
+            examples([("sleep", "Puts the Mac to sleep"), ("trash", "Opens the Trash"), ("wifi", "Wi-Fi settings"), ("quit safari", "Quits the app")])
         }
     }
 
     private var shortcuts: some View {
         Group {
-            FormGroup("Vlastní zkratky") {
-                FormRow("Nová zkratka", note: "Otevře naráz appky, složky nebo weby.") {
-                    Button("Přidat") { prefs.s.actions.insert(Action(), at: 0) }
+            FormGroup("Custom shortcuts") {
+                FormRow("New shortcut", note: "Opens apps, folders or websites at once.") {
+                    Button("Add") { prefs.s.actions.insert(Action(), at: 0) }
                 }
             }
             ForEach($prefs.s.actions) { $action in
-                FormGroup(action.name.isEmpty ? "Zkratka" : action.name) {
-                    FormRow("Název") { field("název", $action.name) }
-                    FormRow("Klíčové slovo") { field("např. prace", $action.keyword) }
-                    FormRow("Klávesa") {
-                        Button(hotKey.recording == action.id.uuidString ? "Stiskni zkratku…" : action.keyLabel ?? "Nastavit") {
+                FormGroup(action.name.isEmpty ? "Shortcut" : action.name) {
+                    FormRow("Name") { field("name", $action.name) }
+                    FormRow("Keyword") { field("e.g. work", $action.keyword) }
+                    FormRow("Key") {
+                        Button(hotKey.recording == action.id.uuidString ? "Press a shortcut…" : action.keyLabel ?? "Set") {
                             hotKey.record(action.id.uuidString)
                         }
                         if action.keyCode != nil {
-                            Button("Zrušit") {
+                            Button("Cancel") {
                                 action.keyCode = nil
                                 action.modifiers = nil
                                 action.keyLabel = nil
@@ -196,18 +196,18 @@ struct FeatureDetail: View {
                     }
                     ForEach(Array(action.targets.enumerated()), id: \.offset) { index, _ in
                         HStack(spacing: 8) {
-                            TextField("/Applications/…, ~/složka, https://…", text: Binding(
+                            TextField("/Applications/…, ~/folder, https://…", text: Binding(
                                 get: { index < action.targets.count ? action.targets[index] : "" },
                                 set: { if index < action.targets.count { action.targets[index] = $0 } }))
                                 .textFieldStyle(.roundedBorder).labelsHidden()
-                            remove("Odebrat cíl") { action.targets.remove(at: index) }
+                            remove("Remove target") { action.targets.remove(at: index) }
                         }
                         .frame(width: 440)
                     }
                     HStack(spacing: 8) {
-                        Button("Přidat appku…") { action.targets += choose() }
-                        Button("Přidat adresu") { action.targets.append("https://") }
-                        Button("Smazat zkratku") {
+                        Button("Add app…") { action.targets += choose() }
+                        Button("Add address") { action.targets.append("https://") }
+                        Button("Delete shortcut") {
                             prefs.s.actions.removeAll { $0.id == action.id }
                             hotKey.register()
                         }
@@ -235,18 +235,18 @@ struct ModsPage: View {
     @ObservedObject var prefs = Prefs.shared
 
     var body: some View {
-        FormGroup("Nainstalované") {
+        FormGroup("Installed") {
             ForEach(mods, id: \.folder) { mod in
                 let key = mod.folder.lastPathComponent
-                Check(mod.name, "Zapnuto  (\(mod.keyword))", $prefs.s.disabledMods.contains(key, inverted: true))
+                Check(mod.name, "On  (\(mod.keyword))", $prefs.s.disabledMods.contains(key, inverted: true))
             }
         }
-        FormGroup("Vlastní mód") {
-            Check("Skripty", "Povolit skriptové módy", $prefs.s.allowScripts,
-                  note: "Skript může na Macu dělat cokoliv. Cizím nevěř naslepo.")
-            FormRow("Složka s módy") {
-                Button("Otevřít") { NSWorkspace.shared.open(Mods.folder) }
-                Button("Vytvořit nový") {
+        FormGroup("Custom mod") {
+            Check("Scripts", "Allow script mods", $prefs.s.allowScripts,
+                  note: "A script can do anything on your Mac. Do not trust strangers' scripts.")
+            FormRow("Mods folder") {
+                Button("Open") { NSWorkspace.shared.open(Mods.folder) }
+                Button("Create new") {
                     if let dir = Mods.create() { NSWorkspace.shared.open(dir) }
                     mods = Mods.all()
                 }
@@ -265,7 +265,7 @@ struct ModsPage: View {
                 .lineLimit(2).frame(height: 30)
             Text(idea.detail).font(.system(size: 10)).foregroundStyle(.secondary)
                 .multilineTextAlignment(.center).lineLimit(2).frame(height: 26, alignment: .top)
-            Button(installed ? "Přidáno" : "Přidat") {
+            Button(installed ? "Added" : "Add") {
                 Mods.install(idea)
                 mods = Mods.all()
             }
@@ -288,16 +288,16 @@ struct AboutPage: View {
         VStack(spacing: 6) {
             Mark(size: 88)
             Text("Vireo").font(.title2.weight(.semibold))
-            Text("Verze \(appVersion) · spuštěno \(prefs.s.launches)×").foregroundStyle(.secondary)
-            Text("Spouštěč pro macOS. Vše zůstává v tvém Macu.").font(.callout).foregroundStyle(.secondary)
+            Text("Version \(appVersion) · launched \(prefs.s.launches)×").foregroundStyle(.secondary)
+            Text("A launcher for macOS. Everything stays on your Mac.").font(.callout).foregroundStyle(.secondary)
         }
         .padding(.vertical, 18)
-        FormGroup("Záloha") {
-            FormRow("Zálohovat", note: message.isEmpty ? "Nastavení a snippety, bez historie schránky." : message) {
-                Button("Uložit do souboru…") { export() }
+        FormGroup("Backup") {
+            FormRow("Back up", note: message.isEmpty ? "Settings and snippets, without clipboard history." : message) {
+                Button("Save to file…") { export() }
             }
-            FormRow("Obnovit", note: "Přepíše současné. Jen ze souboru, kterému věříš.") {
-                Button("Vybrat soubor…") { restore() }
+            FormRow("Restore", note: "Overwrites the current ones. Only use a file you trust.") {
+                Button("Choose file…") { restore() }
             }
         }
     }
@@ -308,37 +308,37 @@ struct AboutPage: View {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try JSONEncoder().encode(Backup(settings: prefs.s, snippets: prefs.snippets)).write(to: url, options: .atomic)
-            message = "Uloženo."
-        } catch { message = "Uložení se nepovedlo." }
+            message = "Saved."
+        } catch { message = "Saving failed." }
     }
 
     private func restore() {
         let panel = NSOpenPanel()
         guard panel.runModal() == .OK, let url = panel.url else { return }
         guard let data = try? Data(contentsOf: url), let backup = try? JSONDecoder().decode(Backup.self, from: data) else {
-            message = "Tohle není záloha Virea."
+            message = "This is not a Vireo backup."
             return
         }
         prefs.s = backup.settings
         prefs.snippets = backup.snippets
-        message = "Obnoveno."
+        message = "Restored."
     }
 }
 
 struct HelpPane: View {
     private let keys: [(String, String)] = [
-        ("↑ ↓", "Výběr"), ("↩", "Spustit"), ("⌘1 až ⌘9", "Spustit podle čísla"), ("⇥", "Další akce s výsledkem"),
-        ("⌘L", "Velké písmo"), ("⌘S", "Uložit ze schránky jako snippet"), ("⌘,", "Nastavení"), ("Esc", "Zpět nebo zavřít"),
+        ("↑ ↓", "Selection"), ("↩", "Run"), ("⌘1 to ⌘9", "Run by number"), ("⇥", "More actions with a result"),
+        ("⌘L", "Large type"), ("⌘S", "Save from clipboard as snippet"), ("⌘,", "Settings"), ("Esc", "Back or close"),
     ]
     private let words: [(String, String)] = [
-        ("c", "Historie schránky"), ("s", "Snippety"), ("e heart", "Emoji"), ("def slovo", "Slovník"),
-        ("svet tokyo", "Čas jinde ve světě"), ("heslo 20", "Silné náhodné heslo"), ("#ff8800", "Barva v RGB"), ("ukoncit", "Ukončit běžící appku"), ("mody", "Módy"), ("styl", "Styly"),
+        ("c", "Clipboard history"), ("s", "Snippets"), ("e heart", "Emoji"), ("def word", "Dictionary"),
+        ("time tokyo", "Time elsewhere in the world"), ("pass 20", "Strong random password"), ("#ff8800", "Color in RGB"), ("quit", "Quit a running app"), ("mods", "Mods"), ("style", "Styles"),
     ]
 
     var body: some View {
         VStack(spacing: 4) {
-            table("Klávesy", keys)
-            table("Slova v poli (za slovem mezera)", words)
+            table("Keys", keys)
+            table("Words in the field (word, then a space)", words)
         }
         .padding(.top, 6)
     }

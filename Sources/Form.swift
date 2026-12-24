@@ -115,7 +115,7 @@ struct SliderRow: View {
     let step: Double
     let unit: String
 
-    init(_ label: String, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ step: Double, unit: String = "bodů") {
+    init(_ label: String, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ step: Double, unit: String = "pt") {
         self.label = label
         self._value = value
         self.range = range
@@ -163,8 +163,8 @@ struct PathList: View {
             .background(.black.opacity(0.22), in: RoundedRectangle(cornerRadius: 6))
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(.white.opacity(0.1)))
             HStack(spacing: 8) {
-                Button(apps ? "Přidat appku…" : "Přidat složku…") { add() }
-                Button("Odebrat") {
+                Button(apps ? "Add app…" : "Add folder…") { add() }
+                Button("Remove") {
                     paths.removeAll { $0 == chosen }
                     chosen = nil
                 }

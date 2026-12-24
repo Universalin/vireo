@@ -17,21 +17,21 @@ struct UsagePane: View {
     var body: some View {
         let data = days
         let total = data.reduce(0) { $0 + $1.count }
-        let text = "Za posledních 28 dní jsi Vireo použil \(total)×. Celkem \(prefs.s.launches)×."
+        let text = "In the last 28 days you used Vireo \(total)×. \(prefs.s.launches)× in total."
         VStack(spacing: 0) {
             HStack {
                 Spacer()
                 Text(text)
                 Spacer()
-                Button("Zkopírovat") { copyToClipboard(text) }
+                Button("Copy") { copyToClipboard(text) }
             }
             .padding(14)
             .background(RailStyle.header)
             Divider()
             Chart(data, id: \.date) { day in
-                AreaMark(x: .value("Den", day.date), y: .value("Použití", day.count))
+                AreaMark(x: .value("Day", day.date), y: .value("Uses", day.count))
                     .foregroundStyle(Color.accentColor.opacity(0.55))
-                LineMark(x: .value("Den", day.date), y: .value("Použití", day.count))
+                LineMark(x: .value("Day", day.date), y: .value("Uses", day.count))
                     .foregroundStyle(Color.accentColor)
             }
             .chartYScale(domain: 0...max(4, data.map(\.count).max() ?? 0))
@@ -50,7 +50,7 @@ struct AppearancePane: View {
             ScrollView {
                 VStack(spacing: 0) {
                     ForEach(Theme.all) { theme in
-                        row(theme.name, theme.dark ? "Tmavý styl" : "Světlý styl", theme.background, theme.accent,
+                        row(theme.name, theme.dark ? "Dark style" : "Light style", theme.background, theme.accent,
                             chosen: prefs.s.theme == theme.id) { prefs.s.theme = theme.id }
                     }
                 }
@@ -60,9 +60,9 @@ struct AppearancePane: View {
             .background(RailStyle.list)
 
             VStack(spacing: 0) {
-                Picker("Zobrazit", selection: $tab) {
-                    Text("Náhled").tag(0)
-                    Text("Barvy a sklo").tag(1)
+                Picker("Show", selection: $tab) {
+                    Text("Preview").tag(0)
+                    Text("Colors and glass").tag(1)
                 }
                 .pickerStyle(.segmented).labelsHidden().fixedSize()
                 .padding(10)
@@ -98,7 +98,7 @@ struct AppearancePane: View {
     private var options: some View {
         ScrollView {
             VStack(spacing: 4) {
-                FormGroup("Barva okna nastavení") {
+                FormGroup("Settings window color") {
                     HStack(spacing: 8) {
                         ForEach(RailPalette.all) { palette in
                             Button { prefs.s.tint = palette.id } label: {
@@ -113,19 +113,19 @@ struct AppearancePane: View {
                         }
                     }
                 }
-                FormGroup("Sklo a okraje") {
-                    SliderRow("Krytí pozadí", $prefs.s.opacity, 0.5...1.0, 0.01, unit: "%")
-                    SliderRow("Zaoblení rohů", $prefs.s.corner, 0...24, 1)
-                    Check("Rozostření", "Rozmazat, co je za oknem", $prefs.s.blur)
-                    Check("Stín", "Zobrazit pod oknem", $prefs.s.shadow)
-                    Check("Rámeček", "Tenká linka kolem", $prefs.s.border)
+                FormGroup("Glass and edges") {
+                    SliderRow("Background opacity", $prefs.s.opacity, 0.5...1.0, 0.01, unit: "%")
+                    SliderRow("Corner radius", $prefs.s.corner, 0...24, 1)
+                    Check("Blur", "Blur what is behind the window", $prefs.s.blur)
+                    Check("Shadow", "Show under the window", $prefs.s.shadow)
+                    Check("Border", "Thin line around", $prefs.s.border)
                 }
-                FormGroup("Vlastní barvy") {
-                    color("Pozadí", \.background)
+                FormGroup("Custom colors") {
+                    color("Background", \.background)
                     color("Text", \.text)
-                    color("Vybraný řádek", \.accent)
-                    color("Text vybraného řádku", \.onAccent)
-                    Note("Změna barvy rovnou přepne na vlastní styl.")
+                    color("Selected row", \.accent)
+                    color("Selected row text", \.onAccent)
+                    Note("Changing a color switches to the custom style.")
                 }
             }
             .padding(.vertical, 12)
@@ -155,8 +155,8 @@ struct AppearancePane: View {
 
     private var stage: some View {
         let theme = prefs.theme
-        let rows = [("Kalendář", "Calendar"), ("Kalkulačka", "Calculator"), ("Kontakty", "Contacts"),
-                    ("Kniha písem", "Font Book")]
+        let rows = [("Calendar", "Calendar"), ("Calculator", "Calculator"), ("Contacts", "Contacts"),
+                    ("Font Book", "Font Book")]
         return ZStack {
             if let wallpaper {
                 Color.clear.overlay(Image(nsImage: wallpaper).resizable().scaledToFill()).clipped()
@@ -165,7 +165,7 @@ struct AppearancePane: View {
             }
             VStack(spacing: 4) {
                 HStack(spacing: 8) {
-                    Text("ka").font(.system(size: 28, weight: .light))
+                    Text("ca").font(.system(size: 28, weight: .light))
                         .padding(.horizontal, 10)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .background(theme.text.opacity(0.045), in: RoundedRectangle(cornerRadius: max(prefs.s.corner - 4, 0)))
@@ -176,7 +176,7 @@ struct AppearancePane: View {
                         AppIconImage(item.1, size: 34)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(item.0).font(.system(size: 15))
-                            if prefs.s.showSubtitles { Text("Aplikace").font(.system(size: 11)).opacity(0.6) }
+                            if prefs.s.showSubtitles { Text("Applications").font(.system(size: 11)).opacity(0.6) }
                         }
                         Spacer()
                         Text(index == 0 ? "↩" : prefs.s.showNumbers ? "⌘\(index + 1)" : "").font(.system(size: 13)).opacity(0.7)

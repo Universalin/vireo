@@ -25,16 +25,16 @@ enum Mods {
     static func create() -> URL? {
         let fm = FileManager.default
         var number = 1
-        while fm.fileExists(atPath: folder.appendingPathComponent("muj-mod-\(number)").path) { number += 1 }
-        let dir = folder.appendingPathComponent("muj-mod-\(number)", isDirectory: true)
+        while fm.fileExists(atPath: folder.appendingPathComponent("my-mod-\(number)").path) { number += 1 }
+        let dir = folder.appendingPathComponent("my-mod-\(number)", isDirectory: true)
         let json = """
-        { "keyword": "mod\(number)", "name": "Můj mód \(number)", "script": "run.sh" }
+        { "keyword": "mod\(number)", "name": "My mod \(number)", "script": "run.sh" }
 
         """
         let script = """
-        # $1 je text, který napíšeš za klíčové slovo.
-        # Každý řádek výstupu: nadpis<TAB>popis<TAB>hodnota (Enter ji zkopíruje nebo otevře odkaz).
-        printf '%s\\t%s\\n' "Ahoj $1" "Uprav run.sh"
+        # $1 is the text you type after the keyword.
+        # Each output line: title<TAB>subtitle<TAB>value (Enter copies it or opens the link).
+        printf '%s\\t%s\\n' "Hello $1" "Edit run.sh"
 
         """
         do {

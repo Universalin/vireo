@@ -14,7 +14,7 @@ struct Theme: Identifiable {
     static func custom(_ c: CustomColors) -> Theme {
         let luminance = 0.299 * Double(c.background >> 16 & 255) + 0.587 * Double(c.background >> 8 & 255)
             + 0.114 * Double(c.background & 255)
-        return Theme(customID, "Vlastní", dark: luminance < 128, c.background, c.text, c.accent, c.onAccent)
+        return Theme(customID, "Custom", dark: luminance < 128, c.background, c.text, c.accent, c.onAccent)
     }
 
     static func rgb(_ hex: Int) -> Color {
@@ -33,15 +33,15 @@ struct Theme: Identifiable {
 
     static let all = [
         Theme("vireo", "Vireo", dark: true, 0x1B2018, 0xF6F7F0, 0x6E8B1F, 0xFFFFFF),
-        Theme("grafit", "Grafit", dark: true, 0x232428, 0xF4F4F5, 0x4C5466, 0xFFFFFF),
-        Theme("ocean", "Oceán", dark: true, 0x0F1B2D, 0xFFFFFF, 0x2F6FED, 0xFFFFFF),
-        Theme("les", "Les", dark: true, 0x142019, 0xFFFFFF, 0x2E7D4F, 0xFFFFFF),
-        Theme("svestka", "Švestka", dark: true, 0x1E1628, 0xFFFFFF, 0x7C4DCC, 0xFFFFFF),
-        Theme("cerna", "Černá", dark: true, 0x050506, 0xF4F4F5, 0x3A3B40, 0xFFFFFF),
-        Theme("pulnoc", "Půlnoc", dark: true, 0x0A0C18, 0xF2F3FF, 0x343C8C, 0xFFFFFF),
-        Theme("uhel", "Uhel", dark: true, 0x141414, 0xEDEDED, 0x8C3B2E, 0xFFFFFF),
-        Theme("svetly", "Světlý", dark: false, 0xF2F2F4, 0x1C1C1E, 0x2F6FED, 0xFFFFFF),
-        Theme("pisek", "Písek", dark: false, 0xF3EBDD, 0x2B2418, 0x8A6A45, 0xFFFFFF),
+        Theme("grafit", "Graphite", dark: true, 0x232428, 0xF4F4F5, 0x4C5466, 0xFFFFFF),
+        Theme("ocean", "Ocean", dark: true, 0x0F1B2D, 0xFFFFFF, 0x2F6FED, 0xFFFFFF),
+        Theme("les", "Forest", dark: true, 0x142019, 0xFFFFFF, 0x2E7D4F, 0xFFFFFF),
+        Theme("svestka", "Plum", dark: true, 0x1E1628, 0xFFFFFF, 0x7C4DCC, 0xFFFFFF),
+        Theme("cerna", "Black", dark: true, 0x050506, 0xF4F4F5, 0x3A3B40, 0xFFFFFF),
+        Theme("pulnoc", "Midnight", dark: true, 0x0A0C18, 0xF2F3FF, 0x343C8C, 0xFFFFFF),
+        Theme("uhel", "Coal", dark: true, 0x141414, 0xEDEDED, 0x8C3B2E, 0xFFFFFF),
+        Theme("svetly", "Light", dark: false, 0xF2F2F4, 0x1C1C1E, 0x2F6FED, 0xFFFFFF),
+        Theme("pisek", "Sand", dark: false, 0xF3EBDD, 0x2B2418, 0x8A6A45, 0xFFFFFF),
     ]
 
     static func named(_ id: String?) -> Theme { all.first { $0.id == id } ?? all[0] }

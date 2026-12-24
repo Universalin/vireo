@@ -29,8 +29,8 @@ final class Model: ObservableObject {
         selected = 0
         beforeActions = nil
 
-        if text.hasPrefix("mody ") { results = modResults(); return }
-        if text.hasPrefix("styl ") { results = themeResults(String(text.dropFirst(5))); return }
+        if text.hasPrefix("mods ") { results = modResults(); return }
+        if text.hasPrefix("style ") { results = themeResults(String(text.dropFirst(5))); return }
         results = engine.results(for: text)
 
         if let (keyword, rest) = Engine.keywordParts(text) {
@@ -42,7 +42,7 @@ final class Model: ObservableObject {
                 }
                 return
             }
-            if ["c", "s", "e", "def", "heslo", "svet", "ukoncit"].contains(keyword) || prefs.webSearches.contains(where: { $0.keyword == keyword }) {
+            if ["c", "s", "e", "def", "pass", "time", "quit"].contains(keyword) || prefs.webSearches.contains(where: { $0.keyword == keyword }) {
                 return
             }
         }
@@ -81,10 +81,10 @@ final class Model: ObservableObject {
     private func modResults() -> [Result] {
         let installed = engine.enabledMods.map { mod in
             Result(icon: modIcon(mod), title: mod.name,
-                   subtitle: "Klíčové slovo: \(mod.keyword)", fill: mod.keyword + " ") {}
+                   subtitle: "Keyword: \(mod.keyword)", fill: mod.keyword + " ") {}
         }
-        let new = Result(icon: symbol("plus.square"), title: "Vytvořit nový mód",
-                         subtitle: "Otevře složku se šablonou") {
+        let new = Result(icon: symbol("plus.square"), title: "Create a new mod",
+                         subtitle: "Opens a folder with a template") {
             if let dir = Mods.create() { NSWorkspace.shared.open(dir) }
         }
         return [new] + installed
@@ -93,7 +93,7 @@ final class Model: ObservableObject {
     private func themeResults(_ query: String) -> [Result] {
         Theme.all.filter { query.isEmpty || normalized($0.name).contains(normalized(query)) }.map { item in
             Result(icon: symbol(item.id == Prefs.shared.s.theme ? "checkmark.circle.fill" : "paintpalette"),
-                   title: item.name, subtitle: item.dark ? "Tmavý styl" : "Světlý styl") {
+                   title: item.name, subtitle: item.dark ? "Dark style" : "Light style") {
                 Prefs.shared.s.theme = item.id
             }
         }
@@ -118,39 +118,39 @@ final class Model: ObservableObject {
     func openActions() {
         guard !inActions, selected < visible else { return }
         let item = results[selected]
-        var list = [Result(icon: symbol("return"), title: "Otevřít", subtitle: item.title, action: item.action)]
+        var list = [Result(icon: symbol("return"), title: "Open", subtitle: item.title, action: item.action)]
         if let path = item.path {
             let url = URL(fileURLWithPath: path)
             let favorite = Prefs.shared.s.favorites.contains(path)
             if Prefs.shared.s.allowReveal {
-                list.append(Result(icon: symbol("folder"), title: "Ukázat ve Finderu", subtitle: path) {
+                list.append(Result(icon: symbol("folder"), title: "Show in Finder", subtitle: path) {
                     NSWorkspace.shared.activateFileViewerSelecting([url])
                 })
             }
-            list.append(Result(icon: symbol("doc.on.doc"), title: "Zkopírovat cestu", subtitle: path) { copyToClipboard(path) })
+            list.append(Result(icon: symbol("doc.on.doc"), title: "Copy path", subtitle: path) { copyToClipboard(path) })
             if Prefs.shared.s.allowTerminal {
-                list.append(Result(icon: symbol("terminal"), title: "Otevřít složku v Terminálu", subtitle: "Terminal") {
+                list.append(Result(icon: symbol("terminal"), title: "Open folder in Terminal", subtitle: "Terminal") {
                     System.run("/usr/bin/open", ["-a", "Terminal", url.deletingLastPathComponent().path])
                 })
             }
             list += [
                 Result(icon: symbol(favorite ? "star.slash" : "star"),
-                       title: favorite ? "Odebrat z oblíbených" : "Přidat do oblíbených",
-                       subtitle: "Oblíbené se ukazují v prázdném poli") {
+                       title: favorite ? "Remove from favorites" : "Add to favorites",
+                       subtitle: "Favorites are shown in the empty field") {
                     if favorite { Prefs.shared.s.favorites.removeAll { $0 == path } }
                     else { Prefs.shared.s.favorites.append(path) }
                 },
-                Result(icon: symbol("eye.slash"), title: "Skrýt z výsledků", subtitle: "Vrátíš v nastavení, Hledání") {
+                Result(icon: symbol("eye.slash"), title: "Hide from results", subtitle: "Undo in Settings, Search") {
                     Prefs.shared.s.hidden.append(path)
                 },
             ]
         }
         let text = item.text ?? item.title
         list += [
-            Result(icon: symbol("textformat.size.larger"), title: "Zobrazit velkým písmem", subtitle: text) { [weak self] in
+            Result(icon: symbol("textformat.size.larger"), title: "Show in large type", subtitle: text) { [weak self] in
                 self?.showLarge(text)
             },
-            Result(icon: symbol("doc.on.clipboard"), title: "Zkopírovat text", subtitle: text) { copyToClipboard(text) },
+            Result(icon: symbol("doc.on.clipboard"), title: "Copy text", subtitle: text) { copyToClipboard(text) },
         ]
         beforeActions = (results, selected)
         results = list
@@ -200,7 +200,7 @@ struct LauncherView: View {
                         .textFieldStyle(.plain)
                         .font(.system(size: prefs.s.fieldSize, weight: .light))
                         .focused($focused)
-                    if model.inActions { Text("akce · Esc zpět").font(.system(size: 11)).opacity(0.6) }
+                    if model.inActions { Text("actions · Esc to go back").font(.system(size: 11)).opacity(0.6) }
                 }
                 .padding(.horizontal, 12)
                 .frame(height: prefs.s.fieldHeight)

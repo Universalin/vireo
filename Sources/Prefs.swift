@@ -3,7 +3,7 @@ import SwiftUI
 /// User shortcut: keyword and optional global hotkey that open one or more targets.
 struct Action: Codable, Identifiable, Equatable {
     var id = UUID()
-    var name = "Nová zkratka"
+    var name = "New shortcut"
     var keyword = ""
     var targets: [String] = []
     var keyCode: Int? = nil
@@ -28,19 +28,15 @@ struct WebSearch: Codable, Identifiable, Equatable {
 /// Sites added after the first release; old settings get them once.
 let moreSites = [
     WebSearch(keyword: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={query}"),
-    WebSearch(keyword: "amazon", name: "Amazon", url: "https://www.amazon.de/s?k={query}"),
-    WebSearch(keyword: "ebay", name: "eBay", url: "https://www.ebay.de/sch/i.html?_nkw={query}"),
-    WebSearch(keyword: "alza", name: "Alza", url: "https://www.alza.cz/search.htm?exps={query}"),
-    WebSearch(keyword: "heureka", name: "Heureka", url: "https://www.heureka.cz/?h%5Bfraze%5D={query}"),
-    WebSearch(keyword: "bazos", name: "Bazoš", url: "https://www.bazos.cz/search.php?hledat={query}"),
+    WebSearch(keyword: "amazon", name: "Amazon", url: "https://www.amazon.com/s?k={query}"),
+    WebSearch(keyword: "ebay", name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw={query}"),
     WebSearch(keyword: "gmail", name: "Gmail", url: "https://mail.google.com/mail/u/0/#search/{query}"),
-    WebSearch(keyword: "drive", name: "Disk Google", url: "https://drive.google.com/drive/search?q={query}"),
-    WebSearch(keyword: "img", name: "Obrázky Google", url: "https://www.google.com/search?tbm=isch&q={query}"),
+    WebSearch(keyword: "drive", name: "Google Drive", url: "https://drive.google.com/drive/search?q={query}"),
+    WebSearch(keyword: "img", name: "Google Images", url: "https://www.google.com/search?tbm=isch&q={query}"),
     WebSearch(keyword: "reddit", name: "Reddit", url: "https://www.reddit.com/search/?q={query}"),
     WebSearch(keyword: "gh", name: "GitHub", url: "https://github.com/search?q={query}"),
     WebSearch(keyword: "netflix", name: "Netflix", url: "https://www.netflix.com/search?q={query}"),
     WebSearch(keyword: "spotify", name: "Spotify", url: "https://open.spotify.com/search/{query}"),
-    WebSearch(keyword: "csfd", name: "ČSFD", url: "https://www.csfd.cz/hledat/?q={query}"),
 ]
 
 let coreServices = "/System/Library/CoreServices"
@@ -53,14 +49,14 @@ let standardAppFolders = [
 
 /// File groups the user can leave out of search.
 let fileKinds: [(id: String, name: String, extensions: Set<String>)] = [
-    ("documents", "Dokumenty a PDF", ["pdf", "doc", "docx", "txt", "rtf", "md", "pages", "odt"]),
-    ("tables", "Tabulky a prezentace", ["xls", "xlsx", "csv", "numbers", "ppt", "pptx", "key"]),
-    ("images", "Obrázky", ["jpg", "jpeg", "png", "gif", "heic", "tiff", "webp", "svg", "psd"]),
-    ("audio", "Hudba a zvuk", ["mp3", "m4a", "wav", "aac", "flac", "aiff"]),
+    ("documents", "Documents and PDF", ["pdf", "doc", "docx", "txt", "rtf", "md", "pages", "odt"]),
+    ("tables", "Spreadsheets and presentations", ["xls", "xlsx", "csv", "numbers", "ppt", "pptx", "key"]),
+    ("images", "Pictures", ["jpg", "jpeg", "png", "gif", "heic", "tiff", "webp", "svg", "psd"]),
+    ("audio", "Music and audio", ["mp3", "m4a", "wav", "aac", "flac", "aiff"]),
     ("video", "Video", ["mp4", "mov", "mkv", "avi", "m4v", "webm"]),
-    ("archives", "Archivy a instalátory", ["zip", "rar", "7z", "gz", "tar", "dmg", "pkg", "iso"]),
-    ("code", "Zdrojový kód", ["swift", "py", "js", "ts", "html", "css", "json", "sh", "c", "h", "cpp", "java", "php"]),
-    ("other", "Všechno ostatní", []),
+    ("archives", "Archives and installers", ["zip", "rar", "7z", "gz", "tar", "dmg", "pkg", "iso"]),
+    ("code", "Source code", ["swift", "py", "js", "ts", "html", "css", "json", "sh", "c", "h", "cpp", "java", "php"]),
+    ("other", "Everything else", []),
 ]
 
 func kind(of path: String) -> String {
@@ -96,7 +92,7 @@ struct Settings: Codable, Equatable {
     var onMainScreen = false
     var keyCode = 49
     var modifiers = 2560
-    var keyLabel = "⌥⇧Mezerník"
+    var keyLabel = "⌥⇧Space"
     var menuBarIcon = true
     var maxResults = 8
 
@@ -132,9 +128,9 @@ struct Settings: Codable, Equatable {
     var launches = 0
     var webSearches = [
         WebSearch(keyword: "g", name: "Google", url: "https://www.google.com/search?q={query}"),
-        WebSearch(keyword: "wiki", name: "Wikipedie", url: "https://cs.wikipedia.org/w/index.php?search={query}"),
-        WebSearch(keyword: "mapy", name: "Mapy.cz", url: "https://mapy.cz/zakladni?q={query}"),
-        WebSearch(keyword: "tr", name: "Překladač", url: "https://translate.google.com/?sl=auto&tl=cs&text={query}"),
+        WebSearch(keyword: "wiki", name: "Wikipedia", url: "https://en.wikipedia.org/w/index.php?search={query}"),
+        WebSearch(keyword: "maps", name: "Apple Maps", url: "https://maps.apple.com/?q={query}"),
+        WebSearch(keyword: "tr", name: "Translate", url: "https://translate.google.com/?sl=auto&tl=en&text={query}"),
     ] + moreSites
     var sitesAdded = false
 
@@ -244,6 +240,5 @@ final class Prefs: ObservableObject {
 let engines: [(id: String, name: String, url: String)] = [
     ("duckduckgo", "DuckDuckGo", "https://duckduckgo.com/?q="),
     ("google", "Google", "https://www.google.com/search?q="),
-    ("seznam", "Seznam", "https://search.seznam.cz/?q="),
     ("bing", "Bing", "https://www.bing.com/search?q="),
 ]

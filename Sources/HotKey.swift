@@ -53,7 +53,7 @@ final class HotKey: ObservableObject {
             if flags.contains(.option) { carbon |= optionKey; label += "⌥" }
             if flags.contains(.shift) { carbon |= shiftKey; label += "⇧" }
             if flags.contains(.command) { carbon |= cmdKey; label += "⌘" }
-            label += Int(event.keyCode) == kVK_Space ? "Mezerník" : (event.charactersIgnoringModifiers ?? "?").uppercased()
+            label += Int(event.keyCode) == kVK_Space ? "Space" : (event.charactersIgnoringModifiers ?? "?").uppercased()
             var s = Prefs.shared.s
             if recording == "main" {
                 s.keyCode = Int(event.keyCode)

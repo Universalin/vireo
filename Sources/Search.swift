@@ -28,11 +28,11 @@ private let tileColors: [String: NSColor] = [
 ]
 
 private let siteSymbols = [
-    "youtube": "play.rectangle.fill", "amazon": "cart.fill", "alza": "cart.fill", "ebay": "tag.fill",
-    "heureka": "tag.fill", "bazos": "tag.fill", "gmail": "envelope.fill", "drive": "externaldrive.fill",
+    "youtube": "play.rectangle.fill", "amazon": "cart.fill", "ebay": "tag.fill",
+    "gmail": "envelope.fill", "drive": "externaldrive.fill",
     "img": "photo.fill", "reddit": "bubble.left.and.bubble.right.fill",
-    "gh": "chevron.left.forwardslash.chevron.right", "netflix": "film.fill", "csfd": "film.fill",
-    "spotify": "music.note", "mapy": "map.fill", "tr": "character.bubble.fill", "wiki": "books.vertical.fill",
+    "gh": "chevron.left.forwardslash.chevron.right", "netflix": "film.fill",
+    "spotify": "music.note", "maps": "map.fill", "tr": "character.bubble.fill", "wiki": "books.vertical.fill",
 ]
 
 /// The user's own PNG for a keyword, rounded and inset so it lines up with app icons.
@@ -136,15 +136,15 @@ final class Engine {
     /// Results that are available immediately.
     func results(for query: String) -> [Result] {
         if let (keyword, rest) = Engine.keywordParts(query) {
-            if keyword == "svet" {
+            if keyword == "time" {
                 return WorldClock.find(rest).map { place in
                     Result(icon: symbol("clock"), title: place.time, subtitle: place.city, text: place.time) {
                         deliver(place.time)
                     }
                 }
             }
-            if keyword == "heslo" { return passwords(rest) }
-            if keyword == "ukoncit" { return prefs.allowQuit ? running(rest) : [] }
+            if keyword == "pass" { return passwords(rest) }
+            if keyword == "quit" { return prefs.allowQuit ? running(rest) : [] }
             if keyword == "c" { return clipboard(rest) }
             if keyword == "s" { return snippets(rest) }
             if keyword == "e" { return emoji(rest) }
@@ -155,7 +155,7 @@ final class Engine {
                 return [urlResult(web.name, web.url, rest, icon: siteIcon(web.keyword))]
             }
             if prefs.dictionary && keyword == "def" && !rest.isEmpty {
-                return [Result(icon: symbol("book.closed"), title: "Slovník: \(rest)", subtitle: "Otevře aplikaci Slovník") {
+                return [Result(icon: symbol("book.closed"), title: "Dictionary: \(rest)", subtitle: "Opens the Dictionary app") {
                     open("dict://" + Engine.encoded(rest))
                 }]
             }
@@ -164,7 +164,7 @@ final class Engine {
         if trimmed.isEmpty { return prefs.favoritesOnEmpty ? prefs.favorites.map(pathResult) : [] }
 
         if let rgb = Color24.describe(trimmed) {
-            return [Result(icon: symbol("eyedropper"), title: rgb, subtitle: "Enter zkopíruje", text: rgb) { deliver(rgb) }]
+            return [Result(icon: symbol("eyedropper"), title: rgb, subtitle: "Enter copies", text: rgb) { deliver(rgb) }]
         }
 
         var list: [Result] = prefs.actions.filter {
@@ -172,10 +172,10 @@ final class Engine {
         }.map(actionResult)
         if prefs.units, let value = Units.convert(trimmed) {
             list.append(Result(icon: symbol("arrow.left.arrow.right.square"), title: value,
-                               subtitle: "Enter zkopíruje převod", text: value) { deliver(value) })
+                               subtitle: "Enter copies the conversion", text: value) { deliver(value) })
         }
         if prefs.calculator, let value = Calculator.evaluate(trimmed) {
-            list.append(Result(icon: symbol("equal.square"), title: value, subtitle: "Enter zkopíruje výsledek", text: value) {
+            list.append(Result(icon: symbol("equal.square"), title: value, subtitle: "Enter copies the result", text: value) {
                 deliver(value)
             })
         }
@@ -200,25 +200,25 @@ final class Engine {
 
         if prefs.systemCommands {
             list += System.commands.filter { matches($0.name + " " + $0.detail, trimmed) }.prefix(3).map { command in
-                Result(icon: symbol(command.symbol), title: command.name, subtitle: "Systémový příkaz") {
+                Result(icon: symbol(command.symbol), title: command.name, subtitle: "System command") {
                     System.run(command.path, command.args)
                 }
             }
         }
         if prefs.systemSettings {
             list += System.panes.filter { matches($0.name, trimmed) }.prefix(3).map { pane in
-                Result(icon: symbol(pane.symbol), title: pane.name, subtitle: "Nastavení systému") {
+                Result(icon: symbol(pane.symbol), title: pane.name, subtitle: "System Settings") {
                     open("x-apple.systempreferences:" + pane.id)
                 }
             }
         }
         list += prefs.webSearches.filter { prefs.allowWeb && (matches($0.name, trimmed) || matches($0.keyword, trimmed)) }.prefix(3).map { web in
-            Result(icon: siteIcon(web.keyword), title: "Hledat: \(web.name)",
-                   subtitle: "Napiš „\(web.keyword) “ a co hledáš", fill: web.keyword + " ") {}
+            Result(icon: siteIcon(web.keyword), title: "Search: \(web.name)",
+                   subtitle: "Type “\(web.keyword) ” and what you want", fill: web.keyword + " ") {}
         }
         for mod in enabledMods where score(mod.keyword, trimmed) != nil || matches(mod.name, trimmed) {
             list.append(Result(icon: modIcon(mod), title: mod.name,
-                               subtitle: "Mód: napiš „\(mod.keyword) “", fill: mod.keyword + " ") {})
+                               subtitle: "Mod: type “\(mod.keyword) ”", fill: mod.keyword + " ") {})
         }
         return list
     }
@@ -234,7 +234,7 @@ final class Engine {
 
     func webSearch(_ query: String) -> Result {
         let engine = engines.first { $0.id == prefs.engine } ?? engines[0]
-        return Result(icon: symbol("globe"), title: "Hledat „\(query)“ na webu", subtitle: engine.name) {
+        return Result(icon: symbol("globe"), title: "Search the web for “\(query)”", subtitle: engine.name) {
             open(engine.url + Engine.encoded(query))
         }
     }
@@ -270,7 +270,7 @@ final class Engine {
                       let name = scalar.properties.name, name.contains(wanted) else { continue }
                 let character = String(scalar)
                 found.append(Result(icon: symbol("face.smiling"), title: "\(character)  \(name.lowercased())",
-                                    subtitle: "Enter zkopíruje", text: character) { deliver(character) })
+                                    subtitle: "Enter copies", text: character) { deliver(character) })
             }
         }
         return found
@@ -297,7 +297,7 @@ final class Engine {
         return [true, false].map { symbols in
             let value = Password.make(length, symbols: symbols)
             return Result(icon: symbol("key.fill"), title: value,
-                          subtitle: "\(length) znaků\(symbols ? " se znaky" : ", jen písmena a čísla"), Enter zkopíruje") {
+                          subtitle: "\(length) characters\(symbols ? " with symbols" : ", letters and numbers only"), Enter copies") {
                 copySecret(value)
             }
         }
@@ -308,8 +308,8 @@ final class Engine {
             .filter { $0.activationPolicy == .regular }
             .filter { query.isEmpty || score($0.localizedName ?? "", query) != nil }
             .prefix(9).map { app in
-                Result(icon: app.icon ?? symbol("app"), title: "Ukončit \(app.localizedName ?? "")",
-                       subtitle: "Appka se zeptá na uložení jako obvykle") { app.terminate() }
+                Result(icon: app.icon ?? symbol("app"), title: "Quit \(app.localizedName ?? "")",
+                       subtitle: "The app asks to save as usual") { app.terminate() }
             }
     }
 
@@ -318,7 +318,7 @@ final class Engine {
             .prefix(12).map { text in
                 Result(icon: symbol("doc.on.clipboard"),
                        title: text.replacingOccurrences(of: "\n", with: " "),
-                       subtitle: "Enter zkopíruje, ⌘S uloží jako snippet", snippetSource: text, text: text) {
+                       subtitle: "Enter copies, ⌘S saves as snippet", snippetSource: text, text: text) {
                     deliver(text)
                 }
             }

@@ -22,11 +22,11 @@ public struct RailPalette: Identifiable {
 
     public static let all = [
         RailPalette("vireo", "Vireo", rail: 0x4A5D12, list: 0x333B24, page: 0x222320, header: 0x292B26, card: 0x2B2D27, tint: 0x414B2A),
-        RailPalette("modra", "Modrá", rail: 0x1D3864, list: 0x27334A, page: 0x222224, header: 0x29292B, card: 0x29292E, tint: 0x33425F),
-        RailPalette("svestkova", "Švestková", rail: 0x45205C, list: 0x3A2C48, page: 0x222224, header: 0x29292B, card: 0x2C2930, tint: 0x493557),
-        RailPalette("lesni", "Lesní", rail: 0x174634, list: 0x233A31, page: 0x222224, header: 0x29292B, card: 0x29292D, tint: 0x2F493D),
-        RailPalette("grafit", "Grafit", rail: 0x2E2F33, list: 0x292A2D, page: 0x1F2022, header: 0x26272A, card: 0x1F2022, tint: 0x2A2B2E),
-        RailPalette("cerna", "Černá", rail: 0x101012, list: 0x0A0A0B, page: 0x000000, header: 0x141416, card: 0x101011, tint: 0x000000),
+        RailPalette("modra", "Blue", rail: 0x1D3864, list: 0x27334A, page: 0x222224, header: 0x29292B, card: 0x29292E, tint: 0x33425F),
+        RailPalette("svestkova", "Plum", rail: 0x45205C, list: 0x3A2C48, page: 0x222224, header: 0x29292B, card: 0x2C2930, tint: 0x493557),
+        RailPalette("lesni", "Forest", rail: 0x174634, list: 0x233A31, page: 0x222224, header: 0x29292B, card: 0x29292D, tint: 0x2F493D),
+        RailPalette("grafit", "Graphite", rail: 0x2E2F33, list: 0x292A2D, page: 0x1F2022, header: 0x26272A, card: 0x1F2022, tint: 0x2A2B2E),
+        RailPalette("cerna", "Black", rail: 0x101012, list: 0x0A0A0B, page: 0x000000, header: 0x141416, card: 0x101011, tint: 0x000000),
     ]
 
     public static func named(_ id: String) -> RailPalette { all.first { $0.id == id } ?? all[0] }
@@ -94,7 +94,7 @@ public struct RailShell<Content: View>: View {
                     Spacer()
                     HStack(spacing: 6) {
                         Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                        TextField("Hledat v nastavení", text: $query).textFieldStyle(.plain)
+                        TextField("Search settings", text: $query).textFieldStyle(.plain)
                     }
                     .padding(.horizontal, 9)
                     .frame(width: 300, height: 28)

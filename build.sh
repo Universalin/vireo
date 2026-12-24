@@ -31,4 +31,4 @@ cat > $app/Contents/Info.plist <<PLIST
 </dict></plist>
 PLIST
 codesign --force --sign - $app
-echo "Hotovo: $app"
+echo "Done: $app"

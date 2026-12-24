@@ -5,8 +5,7 @@
 <h1 align="center">Vireo</h1>
 
 <p align="center">
-  Malý a rychlý spouštěč pro macOS. Stiskni <b>⌥⇧Mezerník</b> a piš.<br>
-  <i>A small launcher for macOS (the interface is in Czech).</i>
+  A small, fast launcher for macOS. Press <b>⌥⇧Space</b> and type.
 </p>
 
 <p align="center">
@@ -16,29 +15,29 @@
 </p>
 
 <p align="center">
-  <img src="docs/pocitani.png" width="680" alt="Počítání přímo v hledání">
+  <img src="docs/math.png" width="680" alt="Math right in the search field">
 </p>
 
-## Co umí
+## Features
 
-- **Spouští** aplikace a hledá soubory
-- **Pamatuje si** historii schránky a snippety
-- **Počítá**, převádí jednotky a ukáže čas ve světě
-- **Vytvoří heslo** a přepočítá barvu do RGB
-- **Rozšíříš ho** vlastními módy
-- **Nic neposílá** o tobě nikam, data zůstávají v počítači
+- **Launches** apps and finds files
+- **Remembers** clipboard history and snippets
+- **Calculates**, converts units and shows the time around the world
+- **Generates passwords** and converts colors to RGB
+- **Extends** with your own mods
+- **Sends nothing** about you anywhere, your data stays on your Mac
 
 <p align="center">
-  <img src="docs/hesla.png" width="680" alt="Silná hesla">
+  <img src="docs/passwords.png" width="680" alt="Strong passwords">
 </p>
 
 <p align="center">
-  <img src="docs/nastaveni.png" width="680" alt="Nastavení">
+  <img src="docs/settings.png" width="680" alt="Settings">
 </p>
 
-## Instalace
+## Install
 
-Potřebuješ Xcode Command Line Tools (`xcode-select --install`).
+You need the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Universalin/vireo.git
@@ -48,47 +47,47 @@ cp -R build/Vireo.app /Applications/
 open /Applications/Vireo.app
 ```
 
-## Ovládání
+## Controls
 
-| Klávesy | Co udělá |
+| Keys | What it does |
 |---|---|
-| ⌥⇧Mezerník (lze změnit) | otevřít / zavřít |
-| ⌘, | nastavení |
-| ↑ ↓, Enter, ⌘1–9 | vybrat a spustit |
-| `c ` | historie schránky (⌘S uloží jako snippet) |
-| `s ` | snippety |
-| `mody ` | seznam módů a vytvoření nového |
-| `styl ` | výběr stylu (také v menu u ikony nahoře) |
-| Tab | akce s výsledkem |
-| ⌘L | velké písmo |
-| `svet `, `ukoncit ` | čas ve světě, ukončení appky |
-| `heslo 20` | silné náhodné heslo (neukládá se do historie) |
-| `#ff8800` | barva v RGB |
-| Esc | zpět / zavřít |
+| ⌥⇧Space (changeable) | open / close |
+| ⌘, | settings |
+| ↑ ↓, Enter, ⌘1–9 | select and run |
+| `c ` | clipboard history (⌘S saves as a snippet) |
+| `s ` | snippets |
+| `mods ` | list mods and create a new one |
+| `style ` | pick a style (also in the menu bar menu) |
+| Tab | actions for a result |
+| ⌘L | large type |
+| `time `, `quit ` | world clock, quit an app |
+| `pass 20` | strong random password (kept out of history) |
+| `#ff8800` | color in RGB |
+| Esc | back / close |
 
-## Módy
+## Mods
 
-Nejrychlejší začátek: napiš `mody ` a zvol **Vytvořit nový mód**. Cizí mód nainstaluješ
-zkopírováním jeho složky do složky módů (menu u ikony → Složka s módy a daty).
+The quickest start: type `mods ` and pick **Create a new mod**. To install someone else's mod,
+copy its folder into the mods folder (menu bar menu → Mods and data folder).
 
-Složka `~/Library/Application Support/Vireo/Mods/<název>/` se souborem `mod.json`.
+A mod is a folder `~/Library/Application Support/Vireo/Mods/<name>/` with a `mod.json` file.
 
-Odkaz: `{ "keyword": "yt", "name": "YouTube", "url": "https://…?q={query}" }`
+Link: `{ "keyword": "yt", "name": "YouTube", "url": "https://…?q={query}" }`
 
-Skript: `{ "keyword": "datum", "name": "Datum", "script": "run.sh" }`. Skript běží v zsh, dotaz
-dostane jako `$1` a vypisuje řádky `nadpis<TAB>popis<TAB>hodnota`.
+Script: `{ "keyword": "date", "name": "Date", "script": "run.sh" }`. The script runs in zsh, gets your
+query as `$1` and prints lines of `title<TAB>subtitle<TAB>value`.
 
-**Pozor:** skriptový mód může na Macu dělat cokoliv. Instaluj jen módy, kterým věříš.
+**Warning:** a script mod can do anything on your Mac. Only install mods you trust.
 
-## Soukromí
+## Privacy
 
-Vše zůstává v počítači. Historie schránky (100 položek) je v nešifrovaném souboru
-`clipboard.json`. Hesla označená správcem hesel jako tajná se neukládají.
+Everything stays on your computer. Clipboard history (100 items) is stored unencrypted in
+`clipboard.json`. Passwords that a password manager marks as secret are not saved.
 
-## Ikona
+## Icon
 
-Vyrenderovaná v Blenderu: `blender -b -P Art/ikona.py -- "$PWD/Art"`.
+Rendered in Blender: `blender -b -P Art/ikona.py -- "$PWD/Art"`.
 
-## Licence
+## License
 
-MIT, viz `LICENSE`. Vlastní kód, název a vzhled.
+MIT, see `LICENSE`. Original code, name and look.

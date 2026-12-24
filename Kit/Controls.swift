@@ -23,7 +23,7 @@ public struct VireoCheckbox: ToggleStyle {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityValue(configuration.isOn ? "zaškrtnuto" : "nezaškrtnuto")
+        .accessibilityValue(configuration.isOn ? "checked" : "unchecked")
     }
 }
 

@@ -92,7 +92,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         if settingsWindow == nil {
             let controller = NSHostingController(rootView: PreferencesView(model: model, hotKey: hotKey, open: pane))
             let window = NSWindow(contentViewController: controller)
-            window.title = "Nastavení Vireo"
+            window.title = "Vireo Settings"
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
@@ -214,11 +214,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     func installEditMenu() {
         let main = NSMenu()
         let item = NSMenuItem()
-        let edit = NSMenu(title: "Úpravy")
-        edit.addItem(withTitle: "Vyjmout", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "Kopírovat", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "Vložit", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "Vybrat vše", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         item.submenu = edit
         main.addItem(item)
         NSApp.mainMenu = main
@@ -231,8 +231,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         func add(_ title: String, _ action: Selector) {
             menu.addItem(withTitle: title, action: action, keyEquivalent: "").target = self
         }
-        add("Otevřít Vireo", #selector(openPanel))
-        add("Nastavení…", #selector(openSettings))
+        add("Open Vireo", #selector(openPanel))
+        add("Settings…", #selector(openSettings))
         let styles = NSMenu()
         for theme in Theme.all {
             let item = styles.addItem(withTitle: theme.name, action: #selector(pickTheme(_:)), keyEquivalent: "")
@@ -240,13 +240,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             item.representedObject = theme.id
         }
         styles.delegate = self
-        let styleItem = NSMenuItem(title: "Styl", action: nil, keyEquivalent: "")
+        let styleItem = NSMenuItem(title: "Style", action: nil, keyEquivalent: "")
         styleItem.submenu = styles
         menu.addItem(styleItem)
-        add("Složka s módy a daty", #selector(openFolder))
-        add("Smazat historii schránky", #selector(clearHistory))
+        add("Mods and data folder", #selector(openFolder))
+        add("Delete clipboard history", #selector(clearHistory))
         menu.addItem(.separator())
-        add("Ukončit Vireo", #selector(quit))
+        add("Quit Vireo", #selector(quit))
         statusItem.menu = menu
         statusItem.isVisible = Prefs.shared.s.menuBarIcon
     }

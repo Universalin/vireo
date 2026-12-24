@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Pokročilé": fine control over the launcher.
+/// "Advanced": fine control over the launcher.
 struct AdvancedPage: View {
     let id: String
     let model: Model
@@ -18,92 +18,92 @@ struct AdvancedPage: View {
 
     private var window: some View {
         Group {
-            FormGroup("Umístění") {
-                Choice("Otevřít na", $prefs.s.onMainScreen, [(false, "Obrazovce s myší"), (true, "Hlavní obrazovce")])
-                SliderRow("Zleva doprava", $prefs.s.offsetX, 0...1, 0.01, unit: "%")
-                SliderRow("Odsazení shora", $prefs.s.position, 0.05...0.4, 0.01, unit: "%")
-                SliderRow("Šířka", $prefs.s.width, 480...900, 20)
-                FormRow("Na střed") { Button("Vycentrovat") { prefs.s.offsetX = 0.5 } }
+            FormGroup("Position") {
+                Choice("Open on", $prefs.s.onMainScreen, [(false, "Screen with the mouse"), (true, "Main screen")])
+                SliderRow("Left to right", $prefs.s.offsetX, 0...1, 0.01, unit: "%")
+                SliderRow("Distance from top", $prefs.s.position, 0.05...0.4, 0.01, unit: "%")
+                SliderRow("Width", $prefs.s.width, 480...900, 20)
+                FormRow("Center") { Button("Center it") { prefs.s.offsetX = 0.5 } }
             }
-            FormGroup("Zavírání") {
-                Check("Klik jinam", "Zavřít spouštěč", $prefs.s.closeOnClickAway)
-                Check("Klávesa Esc", "Nejdřív smazat text", $prefs.s.escClears)
-                Check("Poslední dotaz", "Nechat v poli", $prefs.s.keepQuery)
+            FormGroup("Closing") {
+                Check("Click outside", "Close the launcher", $prefs.s.closeOnClickAway)
+                Check("Esc key", "Clear the text first", $prefs.s.escClears)
+                Check("Last query", "Keep it in the field", $prefs.s.keepQuery)
             }
         }
     }
 
     private var field: some View {
         Group {
-            FormGroup("Rozměry") {
-                SliderRow("Výška pole", $prefs.s.fieldHeight, 40...72, 2)
-                SliderRow("Velikost písma", $prefs.s.fieldSize, 18...40, 1)
+            FormGroup("Size") {
+                SliderRow("Field height", $prefs.s.fieldHeight, 40...72, 2)
+                SliderRow("Font size", $prefs.s.fieldSize, 18...40, 1)
             }
-            FormGroup("Obsah") {
-                Check("Logo", "Zobrazit vedle pole", $prefs.s.showLogo)
-                FormRow("Text v prázdném poli") {
-                    TextField("např. Hledej…", text: $prefs.s.hint).textFieldStyle(.roundedBorder).labelsHidden()
+            FormGroup("Content") {
+                Check("Logo", "Show next to the field", $prefs.s.showLogo)
+                FormRow("Placeholder text") {
+                    TextField("e.g. Search…", text: $prefs.s.hint).textFieldStyle(.roundedBorder).labelsHidden()
                         .frame(width: 220)
                 }
-                Check("Prázdné pole", "Ukazovat oblíbené", $prefs.s.favoritesOnEmpty)
+                Check("Empty field", "Show favorites", $prefs.s.favoritesOnEmpty)
             }
         }
     }
 
     private var list: some View {
         Group {
-            FormGroup("Řádky") {
-                Choice("Najednou vidět", $prefs.s.maxResults, (3...12).map { ($0, "\($0)") })
-                SliderRow("Výška řádku", $prefs.s.rowHeight, 34...64, 2)
-                SliderRow("Mezera mezi řádky", $prefs.s.rowSpacing, 0...10, 1)
-                SliderRow("Velikost písma", $prefs.s.titleSize, 13...24, 1)
-                SliderRow("Okraj kolem ikony", $prefs.s.iconInset, 6...24, 1)
+            FormGroup("Rows") {
+                Choice("Visible at once", $prefs.s.maxResults, (3...12).map { ($0, "\($0)") })
+                SliderRow("Row height", $prefs.s.rowHeight, 34...64, 2)
+                SliderRow("Row spacing", $prefs.s.rowSpacing, 0...10, 1)
+                SliderRow("Font size", $prefs.s.titleSize, 13...24, 1)
+                SliderRow("Padding around icon", $prefs.s.iconInset, 6...24, 1)
             }
-            FormGroup("Popisky") {
-                Check("Podtitulky", "Zobrazit", $prefs.s.showSubtitles)
-                Check("Čísla ⌘1 až ⌘9", "Zobrazit", $prefs.s.showNumbers)
-                Check("Šipky", "Z konce skočit na začátek", $prefs.s.wrapSelection)
+            FormGroup("Labels") {
+                Check("Subtitles", "Show", $prefs.s.showSubtitles)
+                Check("Numbers ⌘1 to ⌘9", "Show", $prefs.s.showNumbers)
+                Check("Arrow keys", "Wrap from the end to the start", $prefs.s.wrapSelection)
             }
         }
     }
 
     private var ranking: some View {
         Group {
-            FormGroup("Pořadí") {
-                Check("Časté appky", "Řadit výš", $prefs.s.rankByUsage)
-                Check("Volná shoda", "Najít i z písmen na přeskáčku", $prefs.s.fuzzy, note: "Například „fctm“ najde FaceTime.")
+            FormGroup("Order") {
+                Check("Frequent apps", "Rank them higher", $prefs.s.rankByUsage)
+                Check("Fuzzy match", "Match letters that are not adjacent", $prefs.s.fuzzy, note: "For example, “fctm” finds FaceTime.")
             }
-            FormGroup("Limity") {
-                Choice("Nejvíc appek", $prefs.s.maxApps, [3, 5, 7, 9].map { ($0, "\($0)") })
-                Choice("Nejvíc souborů", $prefs.s.maxFiles, [2, 4, 6, 8, 10].map { ($0, "\($0)") })
-                Choice("Soubory hledat od", $prefs.s.fileLetters, [(2, "2 písmen"), (3, "3 písmen"), (4, "4 písmen"), (5, "5 písmen")])
+            FormGroup("Limits") {
+                Choice("Maximum apps", $prefs.s.maxApps, [3, 5, 7, 9].map { ($0, "\($0)") })
+                Choice("Maximum files", $prefs.s.maxFiles, [2, 4, 6, 8, 10].map { ($0, "\($0)") })
+                Choice("Search files from", $prefs.s.fileLetters, [(2, "2 letters"), (3, "3 letters"), (4, "4 letters"), (5, "5 letters")])
             }
         }
     }
 
     private var data: some View {
         Group {
-            FormGroup("Schránka") {
-                Choice("Kolik položek držet", $prefs.s.clipboardSize, [20, 50, 100, 200, 500].map { ($0, "\($0)") })
-                Choice("Nejdelší text", $prefs.s.clipboardLength,
-                       [(2_000, "2 000 znaků"), (20_000, "20 000 znaků"), (100_000, "100 000 znaků")])
-                Check("Po ukončení Virea", "Historii smazat", $prefs.s.clearOnQuit)
-                FormRow("Historie") { Button("Smazat teď") { model.engine.history.clear() } }
+            FormGroup("Clipboard") {
+                Choice("Items to keep", $prefs.s.clipboardSize, [20, 50, 100, 200, 500].map { ($0, "\($0)") })
+                Choice("Longest text", $prefs.s.clipboardLength,
+                       [(2_000, "2,000 characters"), (20_000, "20,000 characters"), (100_000, "100,000 characters")])
+                Check("When Vireo quits", "Clear history", $prefs.s.clearOnQuit)
+                FormRow("History") { Button("Clear now") { model.engine.history.clear() } }
             }
-            FormGroup("Obnovení") {
-                FormRow("Statistika využití") {
-                    Button("Vynulovat…") {
-                        guard confirm("Vynulovat statistiku využití?") else { return }
+            FormGroup("Reset") {
+                FormRow("Usage statistics") {
+                    Button("Reset…") {
+                        guard confirm("Reset usage statistics?") else { return }
                         var s = prefs.s
                         s.usageDays = [:]
                         s.launches = 0
                         prefs.s = s
                     }
                 }
-                FormRow("Všechny volby", note: "Zkratky, hledání, snippety a seznamy zůstanou.") {
-                    Button("Obnovit výchozí…") { resetAll() }
+                FormRow("All options", note: "Shortcuts, searches, snippets and lists are kept.") {
+                    Button("Restore defaults…") { resetAll() }
                 }
-                FormRow("Data") { Button("Otevřít složku…") { NSWorkspace.shared.open(appHome) } }
+                FormRow("Data") { Button("Open folder…") { NSWorkspace.shared.open(appHome) } }
             }
         }
     }
@@ -111,14 +111,14 @@ struct AdvancedPage: View {
     private func confirm(_ question: String) -> Bool {
         let alert = NSAlert()
         alert.messageText = question
-        alert.informativeText = "Tohle nejde vrátit."
-        alert.addButton(withTitle: "Zrušit")
-        alert.addButton(withTitle: "Ano")
+        alert.informativeText = "This cannot be undone."
+        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: "Yes")
         return alert.runModal() == .alertSecondButtonReturn
     }
 
     private func resetAll() {
-        guard confirm("Vrátit všechny volby na výchozí?") else { return }
+        guard confirm("Restore all options to default?") else { return }
         let old = prefs.s
         var s = Settings()
         s.sitesAdded = true

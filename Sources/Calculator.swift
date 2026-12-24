@@ -56,7 +56,7 @@ enum Calculator {
 
         guard let value = sum(), i == text.count, value.isFinite else { return nil }
         let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "cs_CZ")
+        formatter.locale = Locale(identifier: "en_US")
         formatter.maximumFractionDigits = 8
         formatter.usesGroupingSeparator = false
         return formatter.string(from: NSNumber(value: value))
