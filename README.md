@@ -1,18 +1,52 @@
-# Vireo
+<p align="center">
+  <img src="docs/icon.png" width="160" alt="Logo Vireo">
+</p>
 
-Jednoduchý spouštěč pro macOS 14+: aplikace, soubory, historie schránky, snippety a módy.
+<h1 align="center">Vireo</h1>
 
-## Sestavení
+<p align="center">
+  Malý a rychlý spouštěč pro macOS. Stiskni <b>⌥⇧Mezerník</b> a piš.<br>
+  <i>A small launcher for macOS (the interface is in Czech).</i>
+</p>
 
-    ./build.sh
-    open build/Vireo.app
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-6E8B1F" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-6E8B1F" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/licence-MIT-6E8B1F" alt="MIT">
+</p>
 
-Potřebuje Xcode Command Line Tools (`xcode-select --install`).
+<p align="center">
+  <img src="docs/pocitani.png" width="680" alt="Počítání přímo v hledání">
+</p>
 
 ## Co umí
 
-Aplikace, soubory, historie schránky, snippety, módy, kalkulačka, převody jednotek, čas ve světě,
-náhodná hesla a barvy.
+- **Spouští** aplikace a hledá soubory
+- **Pamatuje si** historii schránky a snippety
+- **Počítá**, převádí jednotky a ukáže čas ve světě
+- **Vytvoří heslo** a přepočítá barvu do RGB
+- **Rozšíříš ho** vlastními módy
+- **Nic neposílá** o tobě nikam, data zůstávají v počítači
+
+<p align="center">
+  <img src="docs/hesla.png" width="680" alt="Silná hesla">
+</p>
+
+<p align="center">
+  <img src="docs/nastaveni.png" width="680" alt="Nastavení">
+</p>
+
+## Instalace
+
+Potřebuješ Xcode Command Line Tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/Universalin/vireo.git
+cd vireo
+./build.sh
+cp -R build/Vireo.app /Applications/
+open /Applications/Vireo.app
+```
 
 ## Ovládání
 
