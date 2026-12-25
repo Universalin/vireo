@@ -37,6 +37,15 @@
 
 ## Install
 
+**[Download Vireo](https://github.com/Universalin/vireo/releases/latest/download/Vireo-1.0.0.zip)** (macOS 14+, Apple silicon and Intel). No developer tools needed.
+
+1. Unzip and drag **Vireo** into **Applications**.
+2. Open it. macOS will refuse the first time, because the app is not notarized by Apple.
+3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+<details>
+<summary>Build from source instead</summary>
+
 You need the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
@@ -44,8 +53,8 @@ git clone https://github.com/Universalin/vireo.git
 cd vireo
 ./build.sh
 cp -R build/Vireo.app /Applications/
-open /Applications/Vireo.app
 ```
+</details>
 
 ## Controls
 
